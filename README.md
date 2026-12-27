@@ -4,9 +4,11 @@
 
 Loop op ooghoogte door het gebouw: de sportzaal, de muziekruimte, de kantine, de kleedruimtes en alle ruimtes daartussen. Je loopt zelf rond of start de demowandeling.
 
+**[Start de wandeling](https://lv-alpha.github.io/3D-sprong/)**
+
 ## Openen
 
-Download `index.html` en dubbelklik erop. De wandeling opent in je browser en werkt ook zonder internet. Er hoeft niets geïnstalleerd te worden.
+Open de wandeling online via de link hierboven. Liever zonder internet? Download `index.html` en dubbelklik erop. De wandeling opent dan in je browser. Er hoeft niets geïnstalleerd te worden.
 
 Op een website zetten kan ook: upload `index.html` naar een map op je server. Een gewone webserver is genoeg.
 
