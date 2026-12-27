@@ -19,18 +19,28 @@ Op een website zetten kan ook: upload `index.html` naar een map op je server. Ee
 | Lopen | Pijltjes of W A S D | Knop linksonder |
 | Kijken | Muis | Vegen over het beeld |
 | Sneller lopen | Shift | |
+| Schakelaars | Toetsen 1 tot en met 4 | Tikken, rechtsboven |
 | Muis losmaken | Esc | |
 
 - Deuren en schuifpuien gaan vanzelf open.
 - Klik op de plattegrond of kies **Ga naar ruimte** om direct ergens heen te gaan.
-- **Demowandeling** loopt in ruim 5,5 minuut langs alle ruimtes, met uitleg. De route begint en eindigt bij de hoofdingang.
+- **Demowandeling** loopt in ruim 6 minuten langs alle ruimtes, met uitleg. De route begint en eindigt bij de hoofdingang.
+
+## Schakelaars
+
+1. **Inrichting:** losse tafels, stoelen, tafeltennistafels, banken, stellingen en planten
+2. **Mensen:** bezoekers en drie partijen tafeltennis
+3. **Orkest:** een harmonieorkest van 60 muzikanten met dirigent
+4. **Avond:** het gebouw met de lampen aan
 
 ## Wat je ziet
 
 Het model is nagebouwd op basis van de tekeningen van het voorlopig ontwerp. Niet alles staat op die tekeningen:
 
 - **Geschat:** onder meer de hoogte van de ramen aan de westzijde, de grenzen van het terrein en de hoogte van de klimaatunits.
-- **Zelf toegevoegd:** de plafondlampen, de plafondplaten, de leuning en het hek bij de tussenvloer, de lucht en de horizon.
+- **Omgeving:** de weg, de vaart, de bomen, het parkeerterrein en het buurhuis staan op hun plek op basis van een satellietfoto. Hoe ze eruitzien, is geschat.
+- **Anders dan getekend:** de vijf tafeltennistafels staan allemaal in dezelfde richting en gelijk verdeeld over de zaal.
+- **Zelf toegevoegd:** een groot deel van de inrichting, de mensen, het orkest, de auto's en lantaarns, de plafondlampen, de plafondplaten, de leuning en het hek bij de tussenvloer, de lucht en de horizon.
 - **Licht en materialen:** een sfeerbeeld, geen lichtberekening.
 
 ## Let op
