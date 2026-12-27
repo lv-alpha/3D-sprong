@@ -35,7 +35,7 @@ Het model is nagebouwd op basis van de tekeningen van het voorlopig ontwerp. Nie
 
 Dit is een kijkmodel en geen bouwtekening. Neem er geen maten uit over en laat een deskundige het ontwerp beoordelen voordat het voor de bouw wordt gebruikt.
 
-Op de oorspronkelijke bouwtekeningen rusten auteursrechten. Overleg met de architect en het bestuur voordat je dit model openbaar deelt.
+De bouwplannen zijn openbaar te vinden op de website van De Driesprong. De auteursrechten op de oorspronkelijke tekeningen blijven bij de makers.
 
 ## Techniek
 
