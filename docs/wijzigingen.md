@@ -3,6 +3,7 @@
 ## 28 december 2026
 
 - Een kleine verrassing verstopt in het gebouw.
+- Het bord boven de bar in de verrassing weggehaald.
 - Broncode, scripts en documentatie toegevoegd. De wandeling zelf is niet veranderd.
 - Vier knopjes rechtsboven voor kaart, opties, ruimtes en demo, ook met de toetsen K, O en R.
 
