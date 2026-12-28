@@ -3999,18 +3999,24 @@ function buiten(){const r=zaad(31),G=groep.buiten,L=(c,t,o={})=>new THREE.MeshLa
   for(const s of[-1,1]){A.blok([2.1,s*.62,.68],[.06,.32,.13],'#f2f1e6').blok([-2.05,s*.66,.76],[.06,.24,.16],'#a31c1c')}A.blok([-2.1,0,.55],[.03,.5,.11],'#e9b91c');kist(x,y,-.1,4.3,1.8,1.4,1)}
  G.add(A.maak(buitenM))}
 let water;
-// Dubbele deuren (transport en vluchtweg) in de glaspui van de muziekzaal. In het model zijn het twee losse panelen,
-// hier worden het vleugels die naar buiten draaien. Ze houden hun plek in het vooraf berekende licht.
-function muziekdeuren(p,m){const g=m.geometry,per=[[],[],[]],n=p.length/9;for(let i=0;i<n;i++){let x=0,y=0,z=0;for(let k=0;k<3;k++){x+=p[i*9+k*3]/3;y+=p[i*9+k*3+1]/3;z+=p[i*9+k*3+2]/3}per[z>-.1&&z<-.05&&y<2.415&&x>12.555&&x<14.245?x<13.4?1:2:0].push(i)}
+// Buitendeuren die in het model als los paneel in de gevel zitten. Hier worden het vleugels die naar buiten draaien.
+// Ze houden hun plek in het vooraf berekende licht. vak = [x0,x1,z0,z1,hoogte], h = scharnier [x,z], a = deur in een wand langs z.
+const UITDEUREN={panelen:[
+  {vak:[12.555,13.4,-.1,-.05,2.42],h:[12.56,-.06],a:0,s:1,b:.835,stang:1},   // muziekzaal, transport en vluchtweg
+  {vak:[13.4,14.245,-.1,-.05,2.42],h:[14.24,-.06],a:0,s:-1,b:.835,stang:1}],
+ gevelhout:[{vak:[39.008,39.048,-21.438,-20.407,2.195],h:[39.045,-21.435],a:1,s:-1,b:1.025}]}; // kantine, naar het parkeerterrein
+function uitdeuren(p,m,lijst){const g=m.geometry,per=[[],...lijst.map(()=>[])],n=p.length/9;for(let i=0;i<n;i++){const k=lijst.findIndex(({vak:v})=>{for(let j=i*9;j<i*9+9;j+=3)if(p[j]<v[0]||p[j]>v[1]||p[j+2]<v[2]||p[j+2]>v[3]||p[j+1]>v[4])return false;return true});per[k+1].push(i)}
  const deel=L=>{const u=new THREE.BufferGeometry();for(const k in g.attributes){const a=g.attributes[k],w=a.itemSize*3,b=new a.array.constructor(L.length*w);L.forEach((i,j)=>b.set(a.array.subarray(i*w,i*w+w),j*w));u.setAttribute(k,new THREE.BufferAttribute(b,a.itemSize,a.normalized))}return u};
  const zw=new THREE.MeshStandardMaterial({color:'#2a2a2c',roughness:.35,metalness:.6});
- for(const[k,hx,s]of[[1,12.56,1],[2,14.24,-1]]){const G=new THREE.Group(),u=deel(per[k]).translate(-hx,0,.06),v=new THREE.Mesh(u,m.material);v.castShadow=v.receiveShadow=true;G.position.set(hx,0,-.06);G.add(v);
-  const staaf=(b,h,d,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(b,h,d),zw);q.position.set(s*x,y,z);q.castShadow=true;G.add(q)};
-  staaf(.66,.035,.03,.42,1.04,-.085);for(const x of[.12,.72])staaf(.04,.06,.05,x,1.04,-.055);staaf(.03,.36,.03,.755,1.1,.045);for(const y of[.95,1.25])staaf(.025,.025,.05,.755,y,.02);
-  S.add(G);deuren.push({G,x:hx+s*.42,z:-.075,a:0,s,o:0,r:1,uit:-1})}
+ lijst.forEach((D,k)=>{const G=new THREE.Group(),v=new THREE.Mesh(deel(per[k+1]).translate(-D.h[0],0,-D.h[1]),m.material),ri=D.a?1:D.s;v.castShadow=v.receiveShadow=true;G.position.set(D.h[0],0,D.h[1]);G.add(v);
+  // beslag: l = langs de deur vanaf het scharnier, u = naar buiten
+  const staaf=(b,h,d,l,y,u)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(D.a?d:b,h,D.a?b:d),zw);q.position.set(D.a?u:ri*l,y,D.a?l:u);q.castShadow=true;G.add(q)},l=D.b-.08;
+  if(D.stang){staaf(.66,.035,.03,.42,1.04,-.085);for(const x of[.12,.72])staaf(.04,.06,.05,x,1.04,-.055)}else{staaf(.14,.022,.022,l-.05,1.05,-.085);staaf(.022,.022,.055,l,1.05,-.06)}
+  staaf(.03,.36,.03,l,1.1,.045);for(const y of[.95,1.25])staaf(.025,.025,.05,l,y,.02);
+  S.add(G);deuren.push({G,x:D.h[0]+(D.a?-.017:ri*.42),z:D.h[1]+(D.a?D.b/2:-.015),a:D.a,s:D.s,o:0,r:1,uit:D.a?1:-1})});
  m.geometry=deel(per[0]);return m.geometry.attributes.position.array}
 function bouw(d){
- for(const q of d.parts){let p=lees(q.m.p);const m=new THREE.Mesh(geo(p,q.m),mat(q.c,q.n));m.castShadow=!/gras|asfalt|pad|lijn|veld|naam/.test(q.n);m.receiveShadow=true;(q.g==2?groep.inr:S).add(m);if(q.n=='panelen')p=muziekdeuren(p,m);if(q.n!='plant')bots(p,q.g);if(/^(vloeren|sportvloer|gras|asfalt|pad)$/.test(q.n))vloer.push([p,m.geometry.attributes.uv1.array]);if(/baksteen|binnenwand|gevelhout|isolatie/.test(q.n))snij(p)}
+ for(const q of d.parts){let p=lees(q.m.p);const m=new THREE.Mesh(geo(p,q.m),mat(q.c,q.n));m.castShadow=!/gras|asfalt|pad|lijn|veld|naam/.test(q.n);m.receiveShadow=true;(q.g==2?groep.inr:S).add(m);if(UITDEUREN[q.n])p=uitdeuren(p,m,UITDEUREN[q.n]);if(q.n!='plant')bots(p,q.g);if(/^(vloeren|sportvloer|gras|asfalt|pad)$/.test(q.n))vloer.push([p,m.geometry.attributes.uv1.array]);if(/baksteen|binnenwand|gevelhout|isolatie/.test(q.n))snij(p)}
  const lampG=new THREE.BoxGeometry(1,1,1),rand=new THREE.MeshBasicMaterial({color:'#8d9296'});
  for(const L of d.lampen){const k=6/L[5],m=new THREE.Mesh(lampG,new THREE.MeshBasicMaterial({color:new THREE.Color(L[5]*k,L[6]*k,L[7]*k)}));m.scale.set(L[3]/1000,.012,L[4]/1000);m.position.set(L[0]/1000,L[2]/1000+.002,-L[1]/1000);const o=new THREE.Mesh(lampG,rand);o.scale.set(L[3]/1000+.03,.03,L[4]/1000+.03);o.position.set(L[0]/1000,L[2]/1000+.014,-L[1]/1000);S.add(m,o)}
  for(const g of GLAS){const m=vlak(...g);S.add(m);m.updateMatrixWorld();const h=m.geometry.toNonIndexed().applyMatrix4(m.matrixWorld);bots(h.attributes.position.array)}

@@ -3,6 +3,7 @@
 ## 28 december 2026
 
 - De dubbele buitendeuren van de muziekzaal gaan open, zoals op de tekening.
+- De buitendeur van de kantine naast de bar gaat open en heeft een greep.
 - Een kleine verrassing verstopt in het gebouw.
 - Het bord boven de bar in de verrassing weggehaald.
 - De verrassing uitgebreid met akkoorden volgens de kwintencirkel.
