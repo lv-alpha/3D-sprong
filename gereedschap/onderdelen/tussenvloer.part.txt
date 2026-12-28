@@ -1,0 +1,13 @@
+partdown 3
+part "Tussenvloer voor opslag" {
+  material "Timber" (density: 550 kg/m3)
+  color "#c79a35"
+  made by saw
+
+  // Houten opslagvloer, bovenkant op 2400 mm, met trapgat
+  sketch vloer_vorm on xy(2240 mm) {
+    v0 = rect(13600 mm, 1590 mm, center: [7380 mm, 13435 mm]) - rect(2098 mm, 920 mm, center: [12044 mm, 13840 mm])
+  }
+  vloer = extrude(vloer_vorm, 160 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Units voor klimaat (KGH)" {
+  material "1018 steel"
+  color "#8f8a85"
+  bought
+
+  // Units onder het plafond, plaats volgens de plattegrond, hoogte geschat
+  sketch plafondunits_vorm on xy(2780 mm) {
+    v0 = rect(2327 mm, 1353 mm, center: [16146.5 mm, 12413.5 mm])
+    v1 = rect(1670 mm, 1100 mm, center: [16455 mm, 4213 mm])
+    v2 = rect(1390 mm, 2330 mm, center: [35065 mm, 26665 mm])
+    v3 = rect(2320 mm, 1300 mm, center: [35160 mm, 23000 mm])
+  }
+  plafondunits = extrude(plafondunits_vorm, 450 mm)
+
+  // Unit op de vloer van de techniekruimte
+  sketch techniekunit_vorm on xy(100 mm) {
+    v0 = rect(1570 mm, 1100 mm, center: [37295 mm, 4550 mm])
+  }
+  techniekunit = extrude(techniekunit_vorm, 1400 mm)
+
+  // Sokkel onder de unit
+  sketch sokkel_vorm on xy {
+    v0 = rect(1470 mm, 1000 mm, center: [37295 mm, 4550 mm])
+  }
+  sokkel = extrude(sokkel_vorm, 110 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Zwarte stalen kolommen" {
+  material "1018 steel"
+  color "#1c1c1e"
+  made by saw
+
+  // Ronde kolommen langs de voorgevel
+  sketch rond_vorm on xy {
+    v0 = circle(d: 140 mm, center: [18190 mm, 2450 mm])
+    v1 = circle(d: 140 mm, center: [21590 mm, 2450 mm])
+    v2 = circle(d: 140 mm, center: [28390 mm, 2450 mm])
+    v3 = circle(d: 140 mm, center: [31790 mm, 2450 mm])
+    v4 = circle(d: 140 mm, center: [35190 mm, 2450 mm])
+    v5 = circle(d: 140 mm, center: [38490 mm, 2450 mm])
+  }
+  rond = extrude(rond_vorm, 3250 mm)
+
+  // Kolommen onder de verlengde spanten in de muziekzaal
+  sketch spanten_vorm on xy {
+    v0 = polygon([[7305 mm, 130 mm], [7455 mm, 130 mm], [7455 mm, 150 mm], [7390 mm, 150 mm], [7390 mm, 310 mm], [7455 mm, 310 mm], [7455 mm, 330 mm], [7305 mm, 330 mm], [7305 mm, 310 mm], [7370 mm, 310 mm], [7370 mm, 150 mm], [7305 mm, 150 mm]])
+    v1 = polygon([[10805 mm, 130 mm], [10955 mm, 130 mm], [10955 mm, 150 mm], [10890 mm, 150 mm], [10890 mm, 310 mm], [10955 mm, 310 mm], [10955 mm, 330 mm], [10805 mm, 330 mm], [10805 mm, 310 mm], [10870 mm, 310 mm], [10870 mm, 150 mm], [10805 mm, 150 mm]])
+  }
+  spanten = extrude(spanten_vorm, 4200 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

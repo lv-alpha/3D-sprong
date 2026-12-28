@@ -1,0 +1,17 @@
+partdown 3
+part "Tafeltennistafels" {
+  material "Laminated board" (density: 700 kg/m3)
+  color "#1376c8"
+  bought
+
+  // Vijf wedstrijdtafels van 2740 bij 1525 mm, bovenkant op 760 mm
+  sketch bladen_vorm on xy(735 mm) {
+    v0 = rect(2740 mm, 1525 mm, center: [28360 mm, 25730 mm])
+    v1 = rect(2740 mm, 1525 mm, center: [28360 mm, 20730 mm])
+    v2 = rect(2740 mm, 1525 mm, center: [28360 mm, 15730 mm])
+    v3 = rect(2740 mm, 1525 mm, center: [28360 mm, 10730 mm])
+    v4 = rect(1525 mm, 2740 mm, center: [28620 mm, 18230 mm])
+  }
+  bladen = extrude(bladen_vorm, 25 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Gras" {
+  material "Soil" (density: 1500 kg/m3)
+  color "#6f7850"
+  made by "landscaping"
+
+  // Grasvelden rond het gebouw. Contour geschat uit het 3D-beeld
+  sketch gras_vorm on xy(-350 mm) {
+    v0 = polygon([[-9000 mm, -6500 mm], [38850 mm, -6500 mm], [38850 mm, -1500 mm], [13000 mm, -1500 mm], [14300 mm, 0], [3420 mm, 0], [0, 3420 mm], [-7000 mm, 3420 mm]])
+    v1 = polygon([[22900 mm, 28660 mm], [33740 mm, 28660 mm], [33740 mm, 28340 mm], [39050 mm, 28340 mm], [39050 mm, 29150 mm], [31300 mm, 29150 mm], [31300 mm, 39200 mm], [23000 mm, 38700 mm]])
+    v2 = polygon([[48600 mm, 2600 mm], [50500 mm, 2600 mm], [49300 mm, 34500 mm], [48300 mm, 36800 mm], [47000 mm, 38500 mm], [44500 mm, 40300 mm], [40900 mm, 40400 mm], [41000 mm, 35400 mm], [42200 mm, 33800 mm], [48600 mm, 33800 mm]])
+  }
+  gras = extrude(gras_vorm, 290 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

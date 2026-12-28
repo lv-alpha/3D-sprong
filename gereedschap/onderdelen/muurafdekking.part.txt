@@ -1,0 +1,13 @@
+partdown 3
+part "Afdekkap oostmuur" {
+  material "6061-T6"
+  color "#6b6d70"
+  made by bend
+
+  // Kap op de hoge oostmuur
+  sketch kap_vorm on xy(4150 mm) {
+    v0 = rect(440 mm, 8030 mm, center: [38860 mm, 6075 mm])
+  }
+  kap = extrude(kap_vorm, 50 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

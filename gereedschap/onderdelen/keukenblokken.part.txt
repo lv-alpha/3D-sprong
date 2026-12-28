@@ -1,0 +1,60 @@
+partdown 3
+part "Keukenblokken en stellingen" {
+  material "Laminated board" (density: 700 kg/m3)
+  color "#f2f2f0"
+  made by saw
+
+  // Onderkasten in keuken en foyer
+  sketch kasten_vorm on xy {
+    v0 = rect(3560 mm, 590 mm, center: [35520 mm, 21935 mm])
+    v1 = rect(590 mm, 4090 mm, center: [15065 mm, 3345 mm])
+  }
+  kasten = extrude(kasten_vorm, 870 mm)
+
+  // Twee hoge koelkasten in de keuken
+  sketch koelkasten_vorm on xy(860 mm) {
+    v0 = rect(590 mm, 590 mm, center: [34035 mm, 21935 mm])
+    v1 = rect(590 mm, 590 mm, center: [34635 mm, 21935 mm])
+  }
+  koelkasten = extrude(koelkasten_vorm, 1040 mm)
+
+  // Plank 1 van de voorraadstelling
+  sketch plank_1_vorm on xy(150 mm) {
+    v0 = rect(590 mm, 3080 mm, center: [38365 mm, 26440 mm])
+    v1 = rect(990 mm, 450 mm, center: [37585 mm, 27755 mm])
+  }
+  plank_1 = extrude(plank_1_vorm, 30 mm)
+
+  // Plank 2 van de voorraadstelling
+  sketch plank_2_vorm on xy(650 mm) {
+    v0 = rect(590 mm, 3080 mm, center: [38365 mm, 26440 mm])
+    v1 = rect(990 mm, 450 mm, center: [37585 mm, 27755 mm])
+  }
+  plank_2 = extrude(plank_2_vorm, 30 mm)
+
+  // Plank 3 van de voorraadstelling
+  sketch plank_3_vorm on xy(1150 mm) {
+    v0 = rect(590 mm, 3080 mm, center: [38365 mm, 26440 mm])
+    v1 = rect(990 mm, 450 mm, center: [37585 mm, 27755 mm])
+  }
+  plank_3 = extrude(plank_3_vorm, 30 mm)
+
+  // Plank 4 van de voorraadstelling
+  sketch plank_4_vorm on xy(1650 mm) {
+    v0 = rect(590 mm, 3080 mm, center: [38365 mm, 26440 mm])
+    v1 = rect(990 mm, 450 mm, center: [37585 mm, 27755 mm])
+  }
+  plank_4 = extrude(plank_4_vorm, 30 mm)
+
+  // Staanders van de stelling
+  sketch staanders_vorm on xy {
+    v0 = rect(40 mm, 40 mm, center: [38090 mm, 24920 mm])
+    v1 = rect(40 mm, 40 mm, center: [38640 mm, 24920 mm])
+    v2 = rect(40 mm, 40 mm, center: [38640 mm, 27960 mm])
+    v3 = rect(40 mm, 40 mm, center: [37110 mm, 27550 mm])
+    v4 = rect(40 mm, 40 mm, center: [37110 mm, 27960 mm])
+    v5 = rect(40 mm, 40 mm, center: [38090 mm, 27550 mm])
+  }
+  staanders = extrude(staanders_vorm, 1900 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

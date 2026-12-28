@@ -1,0 +1,45 @@
+partdown 3
+part "Deurkrukken" {
+  material "1018 steel"
+  color "#2a2a2c"
+  bought
+
+  // Krukken op 1050 mm hoogte
+  sketch krukken_vorm on xy(1040 mm) {
+    v0 = rect(120 mm, 45 mm, center: [20180 mm, 8097.5 mm])
+    v1 = rect(120 mm, 45 mm, center: [20180 mm, 8187.5 mm])
+    v2 = rect(120 mm, 45 mm, center: [22650 mm, 8097.5 mm])
+    v3 = rect(120 mm, 45 mm, center: [22650 mm, 8187.5 mm])
+    v4 = rect(120 mm, 45 mm, center: [22320 mm, 5452.5 mm])
+    v5 = rect(120 mm, 45 mm, center: [22320 mm, 5542.5 mm])
+    v6 = rect(120 mm, 45 mm, center: [24620 mm, 5012.5 mm])
+    v7 = rect(120 mm, 45 mm, center: [24620 mm, 5102.5 mm])
+    v8 = rect(120 mm, 45 mm, center: [29510 mm, 5957.5 mm])
+    v9 = rect(120 mm, 45 mm, center: [29510 mm, 6047.5 mm])
+    v10 = rect(120 mm, 45 mm, center: [31430 mm, 5957.5 mm])
+    v11 = rect(120 mm, 45 mm, center: [31430 mm, 6047.5 mm])
+    v12 = rect(120 mm, 45 mm, center: [37304 mm, 24147.5 mm])
+    v13 = rect(120 mm, 45 mm, center: [37304 mm, 24237.5 mm])
+    v14 = rect(120 mm, 45 mm, center: [27580 mm, 8077.5 mm])
+    v15 = rect(120 mm, 45 mm, center: [27580 mm, 8172.5 mm])
+    v16 = rect(120 mm, 45 mm, center: [31380 mm, 8077.5 mm])
+    v17 = rect(120 mm, 45 mm, center: [31380 mm, 8172.5 mm])
+    v18 = rect(120 mm, 45 mm, center: [31460 mm, 28457.5 mm])
+    v19 = rect(120 mm, 45 mm, center: [31460 mm, 28552.5 mm])
+    v20 = rect(45 mm, 120 mm, center: [14517.5 mm, 12275 mm])
+    v21 = rect(45 mm, 120 mm, center: [14612.5 mm, 12275 mm])
+    v22 = rect(45 mm, 120 mm, center: [14517.5 mm, 9471 mm])
+    v23 = rect(45 mm, 120 mm, center: [14612.5 mm, 9471 mm])
+    v24 = rect(45 mm, 120 mm, center: [14517.5 mm, 6583 mm])
+    v25 = rect(45 mm, 120 mm, center: [14612.5 mm, 6583 mm])
+    v26 = rect(45 mm, 120 mm, center: [33457.5 mm, 25311 mm])
+    v27 = rect(45 mm, 120 mm, center: [33552.5 mm, 25311 mm])
+    v28 = rect(45 mm, 120 mm, center: [20832.5 mm, 6825 mm])
+    v29 = rect(45 mm, 120 mm, center: [20927.5 mm, 6825 mm])
+    v30 = rect(45 mm, 120 mm, center: [30288.5 mm, 6800 mm])
+    v31 = rect(45 mm, 120 mm, center: [30383.5 mm, 6800 mm])
+    v32 = rect(35 mm, 120 mm, center: [39027.5 mm, 4420 mm])
+  }
+  krukken = extrude(krukken_vorm, 25 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

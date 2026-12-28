@@ -1,0 +1,151 @@
+partdown 3
+part "Kozijnen en glaspuien" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#dfe2e4"
+  made by saw then weld
+
+  // Kunststof glaspui van de muziekzaal met drie stroken
+  sketch glaspui_muziek_vorm on xz(-110 mm) {
+    v0 = rect(70 mm, 4200 mm, center: [4025 mm, 2100 mm])
+    v1 = rect(60 mm, 4200 mm, center: [5690 mm, 2100 mm])
+    v2 = rect(200 mm, 4200 mm, center: [7380 mm, 2100 mm])
+    v3 = rect(60 mm, 4200 mm, center: [9130 mm, 2100 mm])
+    v4 = rect(200 mm, 4200 mm, center: [10880 mm, 2100 mm])
+    v5 = rect(60 mm, 4200 mm, center: [12520 mm, 2100 mm])
+    v6 = rect(60 mm, 4200 mm, center: [14280 mm, 2100 mm])
+    v7 = rect(10320 mm, 60 mm, center: [9150 mm, 2450 mm])
+    v8 = rect(10320 mm, 60 mm, center: [9150 mm, 3345 mm])
+    v9 = rect(10320 mm, 60 mm, center: [9150 mm, 4170 mm])
+    v10 = rect(8560 mm, 60 mm, center: [8270 mm, 30 mm])
+    v11 = rect(8560 mm, 60 mm, center: [8270 mm, 940 mm])
+  }
+  glaspui_muziek = extrude(glaspui_muziek_vorm, 70 mm)
+
+  // Glaspui van de ruimte aan de stoep
+  sketch glaspui_foyer_vorm on xz(-700 mm) {
+    v0 = rect(60 mm, 3250 mm, center: [14790 mm, 1625 mm])
+    v1 = rect(60 mm, 3250 mm, center: [16490 mm, 1625 mm])
+    v2 = rect(60 mm, 3250 mm, center: [18190 mm, 1625 mm])
+    v3 = rect(60 mm, 3250 mm, center: [19930 mm, 1625 mm])
+    v4 = rect(60 mm, 3250 mm, center: [21590 mm, 1625 mm])
+    v5 = rect(60 mm, 3250 mm, center: [22340 mm, 1625 mm])
+    v6 = rect(7610 mm, 60 mm, center: [18565 mm, 30 mm])
+    v7 = rect(7610 mm, 60 mm, center: [18565 mm, 940 mm])
+    v8 = rect(7610 mm, 60 mm, center: [18565 mm, 2490 mm])
+    v9 = rect(7610 mm, 60 mm, center: [18565 mm, 3220 mm])
+  }
+  glaspui_foyer = extrude(glaspui_foyer_vorm, 60 mm)
+
+  // Bovenramen boven de houten voorgevel
+  sketch bovenramen_vorm on xz(-2660 mm) {
+    v0 = rect(60 mm, 800 mm, center: [27730 mm, 2850 mm])
+    v1 = rect(60 mm, 800 mm, center: [28390 mm, 2850 mm])
+    v2 = rect(60 mm, 800 mm, center: [30090 mm, 2850 mm])
+    v3 = rect(60 mm, 800 mm, center: [31790 mm, 2850 mm])
+    v4 = rect(60 mm, 800 mm, center: [33490 mm, 2850 mm])
+    v5 = rect(60 mm, 800 mm, center: [35190 mm, 2850 mm])
+    v6 = rect(60 mm, 800 mm, center: [36890 mm, 2850 mm])
+    v7 = rect(60 mm, 800 mm, center: [38640 mm, 2850 mm])
+    v8 = rect(10970 mm, 60 mm, center: [33185 mm, 2480 mm])
+    v9 = rect(10970 mm, 60 mm, center: [33185 mm, 3220 mm])
+  }
+  bovenramen = extrude(bovenramen_vorm, 60 mm)
+
+  // Kozijn van de entree
+  sketch entree_vorm on xz(-2680 mm) {
+    v0 = rect(70 mm, 2950 mm, center: [25475 mm, 1475 mm])
+    v1 = rect(70 mm, 2950 mm, center: [27565 mm, 1475 mm])
+    v2 = rect(2160 mm, 90 mm, center: [26520 mm, 2425 mm])
+    v3 = rect(2160 mm, 70 mm, center: [26520 mm, 2915 mm])
+  }
+  entree = extrude(entree_vorm, 80 mm)
+
+  // Bord boven de entree
+  sketch naambord_vorm on xz(-2660 mm) {
+    v0 = rect(2020 mm, 430 mm, center: [26520 mm, 2675 mm])
+  }
+  naambord = extrude(naambord_vorm, 30 mm)
+
+  // Ramen tussen sportzaal en hal
+  sketch raam_zuid_vorm on xz(-8160 mm) {
+    v0 = rect(60 mm, 2200 mm, center: [24990 mm, 1100 mm])
+    v1 = rect(60 mm, 2200 mm, center: [25930 mm, 1100 mm])
+    v2 = rect(1000 mm, 60 mm, center: [25460 mm, 30 mm])
+    v3 = rect(1000 mm, 60 mm, center: [25460 mm, 2170 mm])
+    v4 = rect(60 mm, 2200 mm, center: [28490 mm, 1100 mm])
+    v5 = rect(60 mm, 2200 mm, center: [29430 mm, 1100 mm])
+    v6 = rect(1000 mm, 60 mm, center: [28960 mm, 30 mm])
+    v7 = rect(1000 mm, 60 mm, center: [28960 mm, 2170 mm])
+  }
+  raam_zuid = extrude(raam_zuid_vorm, 60 mm)
+
+  // Pui van de kantine aan de parkeerplaats
+  sketch pui_kantine_vorm on yz(38850 mm) {
+    v0 = rect(60 mm, 3115 mm, center: [13370 mm, 1557.5 mm])
+    v1 = rect(60 mm, 3115 mm, center: [14870 mm, 1557.5 mm])
+    v2 = rect(160 mm, 3115 mm, center: [16490 mm, 1557.5 mm])
+    v3 = rect(60 mm, 3115 mm, center: [18100 mm, 1557.5 mm])
+    v4 = rect(60 mm, 3115 mm, center: [19650 mm, 1557.5 mm])
+    v5 = rect(6340 mm, 60 mm, center: [16510 mm, 30 mm])
+    v6 = rect(6340 mm, 60 mm, center: [16510 mm, 765 mm])
+    v7 = rect(6340 mm, 60 mm, center: [16510 mm, 1615 mm])
+    v8 = rect(6340 mm, 60 mm, center: [16510 mm, 2360 mm])
+    v9 = rect(6340 mm, 60 mm, center: [16510 mm, 3085 mm])
+  }
+  pui_kantine = extrude(pui_kantine_vorm, 70 mm)
+
+  // Hoge ramenstrook van de sportzaal
+  sketch lichtstrook_oost_vorm on yz(33600 mm) {
+    v0 = rect(60 mm, 1115 mm, center: [10140 mm, 4507.5 mm])
+    v1 = rect(60 mm, 1115 mm, center: [12236 mm, 4507.5 mm])
+    v2 = rect(200 mm, 1115 mm, center: [13256 mm, 4507.5 mm])
+    v3 = rect(60 mm, 1115 mm, center: [15517 mm, 4507.5 mm])
+    v4 = rect(200 mm, 1115 mm, center: [16537 mm, 4507.5 mm])
+    v5 = rect(60 mm, 1115 mm, center: [18815 mm, 4507.5 mm])
+    v6 = rect(200 mm, 1115 mm, center: [19800 mm, 4507.5 mm])
+    v7 = rect(60 mm, 1115 mm, center: [22096 mm, 4507.5 mm])
+    v8 = rect(200 mm, 1115 mm, center: [23115 mm, 4507.5 mm])
+    v9 = rect(60 mm, 1115 mm, center: [25377 mm, 4507.5 mm])
+    v10 = rect(60 mm, 1115 mm, center: [26290 mm, 4507.5 mm])
+    v11 = rect(16210 mm, 60 mm, center: [18215 mm, 3980 mm])
+    v12 = rect(16210 mm, 60 mm, center: [18215 mm, 5035 mm])
+  }
+  lichtstrook_oost = extrude(lichtstrook_oost_vorm, 60 mm)
+
+  // Hoge ramen aan de westzijde. Hoogte gelijk gehouden aan de oostzijde
+  sketch hoge_ramen_west_vorm on yz(23060 mm) {
+    v0 = rect(60 mm, 1115 mm, center: [24264 mm, 4507.5 mm])
+    v1 = rect(60 mm, 1115 mm, center: [25216 mm, 4507.5 mm])
+    v2 = rect(1012 mm, 60 mm, center: [24740 mm, 3980 mm])
+    v3 = rect(1012 mm, 60 mm, center: [24740 mm, 5035 mm])
+    v4 = rect(60 mm, 1115 mm, center: [20986 mm, 4507.5 mm])
+    v5 = rect(60 mm, 1115 mm, center: [21938 mm, 4507.5 mm])
+    v6 = rect(1012 mm, 60 mm, center: [21462 mm, 3980 mm])
+    v7 = rect(1012 mm, 60 mm, center: [21462 mm, 5035 mm])
+    v8 = rect(60 mm, 1115 mm, center: [17686 mm, 4507.5 mm])
+    v9 = rect(60 mm, 1115 mm, center: [18616 mm, 4507.5 mm])
+    v10 = rect(990 mm, 60 mm, center: [18151 mm, 3980 mm])
+    v11 = rect(990 mm, 60 mm, center: [18151 mm, 5035 mm])
+    v12 = rect(60 mm, 1115 mm, center: [14386 mm, 4507.5 mm])
+    v13 = rect(60 mm, 1115 mm, center: [15349 mm, 4507.5 mm])
+    v14 = rect(1023 mm, 60 mm, center: [14867.5 mm, 3980 mm])
+    v15 = rect(1023 mm, 60 mm, center: [14867.5 mm, 5035 mm])
+    v16 = rect(60 mm, 1115 mm, center: [11140 mm, 4507.5 mm])
+    v17 = rect(60 mm, 1115 mm, center: [12070 mm, 4507.5 mm])
+    v18 = rect(990 mm, 60 mm, center: [11605 mm, 3980 mm])
+    v19 = rect(990 mm, 60 mm, center: [11605 mm, 5035 mm])
+  }
+  hoge_ramen_west = extrude(hoge_ramen_west_vorm, 60 mm)
+
+  // Glaswand tussen sportzaal en gang
+  sketch pui_gang_vorm on yz(33500 mm) {
+    v0 = rect(60 mm, 2500 mm, center: [10041 mm, 1250 mm])
+    v1 = rect(60 mm, 2500 mm, center: [11600 mm, 1250 mm])
+    v2 = rect(60 mm, 2500 mm, center: [13160 mm, 1250 mm])
+    v3 = rect(3179 mm, 60 mm, center: [11600.5 mm, 30 mm])
+    v4 = rect(3179 mm, 60 mm, center: [11600.5 mm, 1050 mm])
+    v5 = rect(3179 mm, 60 mm, center: [11600.5 mm, 2470 mm])
+  }
+  pui_gang = extrude(pui_gang_vorm, 60 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

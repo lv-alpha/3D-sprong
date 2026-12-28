@@ -1,0 +1,51 @@
+partdown 3
+part "Isolatie in de gevels" {
+  material "PIR insulation" (density: 32 kg/m3)
+  color "#e3bd2b"
+  made by cut
+
+  // Isolatie aan de binnenzijde van de bestaande muren en in de nieuwe schuine gevel
+  sketch muziekzaal_vorm on xy {
+    v0 = rect(180 mm, 9030 mm, center: [470 mm, 9935 mm])
+    v1 = rect(14000 mm, 200 mm, center: [7380 mm, 14350 mm])
+    v2 = rect(180 mm, 1200 mm, center: [14290 mm, 13850 mm])
+    v3 = polygon([[110 mm, 5420 mm], [110 mm, 3465.6 mm], [3465.6 mm, 110 mm], [3990 mm, 110 mm], [3990 mm, 300 mm], [3544.3 mm, 300 mm], [300 mm, 3544.3 mm], [300 mm, 5420 mm]])
+    v4 = rect(190 mm, 1980 mm, center: [14555 mm, 1100 mm])
+  }
+  muziekzaal = extrude(muziekzaal_vorm, 4200 mm)
+
+  // Isolatie achter de houten bekleding
+  sketch lage_gevels_vorm on xy {
+    v0 = rect(2726 mm, 210 mm, center: [23733 mm, 625 mm])
+    v1 = rect(210 mm, 2010 mm, center: [24991 mm, 1525 mm])
+    v2 = rect(13534 mm, 190 mm, center: [31903 mm, 2665 mm])
+    v3 = rect(220 mm, 18240 mm, center: [38900 mm, 19180 mm])
+    v4 = rect(5270 mm, 190 mm, center: [36375 mm, 28205 mm])
+  }
+  lage_gevels = extrude(lage_gevels_vorm, 3250 mm)
+
+  // Deuren en ramen van 0 tot 2200 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_1_vorm on xy(2200 mm) {
+    v0 = rect(400 mm, 1055 mm, center: [38860 mm, 20922.5 mm])
+  }
+  opening_1 = cut(opening_1_vorm, depth: 2200 mm)
+
+  // Deuren en ramen van 0 tot 2950 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_2_vorm on xy(2950 mm) {
+    v0 = rect(2160 mm, 370 mm, center: [26520 mm, 2705 mm])
+  }
+  opening_2 = cut(opening_2_vorm, depth: 2950 mm)
+
+  // Deuren en ramen van 0 tot 3115 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_3_vorm on xy(3115 mm) {
+    v0 = rect(400 mm, 6340 mm, center: [38860 mm, 16510 mm])
+  }
+  opening_3 = cut(opening_3_vorm, depth: 3115 mm)
+
+  // Deuren en ramen van 2450 tot 3250 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_4_vorm on xy(3250 mm) {
+    v0 = rect(10970 mm, 370 mm, center: [33185 mm, 2705 mm])
+  }
+  opening_4 = cut(opening_4_vorm, depth: 800 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

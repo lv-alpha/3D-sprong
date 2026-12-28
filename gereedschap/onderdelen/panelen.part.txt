@@ -1,0 +1,40 @@
+partdown 3
+part "Geisoleerde gevelpanelen" {
+  material "Sandwich panel" (density: 120 kg/m3)
+  color "#aeb2b6"
+  bought
+
+  // Dichte panelen onder en boven het heldere glas
+  sketch muziek_vorm on xz(-90 mm) {
+    v0 = rect(1600 mm, 850 mm, center: [4860 mm, 485 mm])
+    v1 = rect(1560 mm, 850 mm, center: [6500 mm, 485 mm])
+    v2 = rect(1620 mm, 850 mm, center: [8290 mm, 485 mm])
+    v3 = rect(1620 mm, 850 mm, center: [9970 mm, 485 mm])
+    v4 = rect(1510 mm, 850 mm, center: [11735 mm, 485 mm])
+    v5 = rect(1600 mm, 835 mm, center: [4860 mm, 2897.5 mm])
+    v6 = rect(1600 mm, 765 mm, center: [4860 mm, 3757.5 mm])
+    v7 = rect(1560 mm, 835 mm, center: [6500 mm, 2897.5 mm])
+    v8 = rect(1560 mm, 765 mm, center: [6500 mm, 3757.5 mm])
+    v9 = rect(1620 mm, 835 mm, center: [8290 mm, 2897.5 mm])
+    v10 = rect(1620 mm, 765 mm, center: [8290 mm, 3757.5 mm])
+    v11 = rect(1620 mm, 835 mm, center: [9970 mm, 2897.5 mm])
+    v12 = rect(1620 mm, 765 mm, center: [9970 mm, 3757.5 mm])
+    v13 = rect(1510 mm, 835 mm, center: [11735 mm, 2897.5 mm])
+    v14 = rect(1510 mm, 765 mm, center: [11735 mm, 3757.5 mm])
+    v15 = rect(1700 mm, 835 mm, center: [13400 mm, 2897.5 mm])
+    v16 = rect(1700 mm, 765 mm, center: [13400 mm, 3757.5 mm])
+    v17 = rect(835 mm, 2400 mm, center: [12977.5 mm, 1210 mm])
+    v18 = rect(835 mm, 2400 mm, center: [13822.5 mm, 1210 mm])
+  }
+  muziek = extrude(muziek_vorm, 30 mm)
+
+  // Dichte strook boven de kantinepui
+  sketch kantine_vorm on yz(38870 mm) {
+    v0 = rect(1440 mm, 665 mm, center: [14120 mm, 2722.5 mm])
+    v1 = rect(1510 mm, 665 mm, center: [15655 mm, 2722.5 mm])
+    v2 = rect(1500 mm, 665 mm, center: [17320 mm, 2722.5 mm])
+    v3 = rect(1490 mm, 665 mm, center: [18875 mm, 2722.5 mm])
+  }
+  kantine = extrude(kantine_vorm, 30 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

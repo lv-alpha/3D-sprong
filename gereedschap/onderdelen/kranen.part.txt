@@ -1,0 +1,55 @@
+partdown 3
+part "Douches en kranen" {
+  material "304 stainless"
+  color "#8d959c"
+  bought
+
+  // Douchestangen
+  sketch stangen_vorm on xy(900 mm) {
+    v0 = circle(d: 28 mm, center: [36080 mm, 5400 mm])
+    v1 = circle(d: 28 mm, center: [36080 mm, 4390 mm])
+    v2 = circle(d: 28 mm, center: [36080 mm, 3340 mm])
+    v3 = circle(d: 28 mm, center: [36185 mm, 6080 mm])
+    v4 = circle(d: 28 mm, center: [37155 mm, 6080 mm])
+    v5 = circle(d: 28 mm, center: [38190 mm, 6080 mm])
+  }
+  stangen = extrude(stangen_vorm, 1210 mm)
+
+  // Douchearmen
+  sketch armen_vorm on xy(2090 mm) {
+    v0 = rect(358 mm, 28 mm, center: [35915 mm, 5400 mm])
+    v1 = rect(358 mm, 28 mm, center: [35915 mm, 4390 mm])
+    v2 = rect(358 mm, 28 mm, center: [35915 mm, 3340 mm])
+    v3 = rect(28 mm, 358 mm, center: [36185 mm, 6245 mm])
+    v4 = rect(28 mm, 358 mm, center: [37155 mm, 6245 mm])
+    v5 = rect(28 mm, 358 mm, center: [38190 mm, 6245 mm])
+  }
+  armen = extrude(armen_vorm, 25 mm)
+
+  // Douchekoppen
+  sketch koppen_vorm on xy(2070 mm) {
+    v0 = circle(d: 200 mm, center: [35760 mm, 5400 mm])
+    v1 = circle(d: 200 mm, center: [35760 mm, 4390 mm])
+    v2 = circle(d: 200 mm, center: [35760 mm, 3340 mm])
+    v3 = circle(d: 200 mm, center: [36185 mm, 6400 mm])
+    v4 = circle(d: 200 mm, center: [37155 mm, 6400 mm])
+    v5 = circle(d: 200 mm, center: [38190 mm, 6400 mm])
+  }
+  koppen = extrude(koppen_vorm, 25 mm)
+
+  // Kranen op de wastafels en spoelbakken
+  sketch kranen_vorm on xy(850 mm) {
+    v0 = circle(d: 30 mm, center: [21030 mm, 8700 mm])
+    v1 = circle(d: 30 mm, center: [23136 mm, 4480 mm])
+    v2 = circle(d: 30 mm, center: [27805 mm, 5450 mm])
+  }
+  kranen = extrude(kranen_vorm, 160 mm)
+
+  // Kranen boven de spoelbakken
+  sketch keukenkranen_vorm on xy(910 mm) {
+    v0 = circle(d: 30 mm, center: [36350 mm, 21740 mm])
+    v1 = circle(d: 30 mm, center: [14850 mm, 2800 mm])
+  }
+  keukenkranen = extrude(keukenkranen_vorm, 220 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

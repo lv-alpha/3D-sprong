@@ -1,0 +1,101 @@
+partdown 3
+part "Leuningen trap en trapgat" {
+  material "1018 steel"
+  color "#8d959c"
+  made by saw then weld
+
+  // Staanders rond het trapgat, bedoeld om vallen tegen te gaan. Niet op de tekening
+  sketch staanders_vorm on xy(2400 mm) {
+    v0 = rect(40 mm, 60 mm, center: [11020 mm, 13365 mm])
+    v1 = rect(40 mm, 40 mm, center: [11710 mm, 13355 mm])
+    v2 = rect(40 mm, 40 mm, center: [12400 mm, 13355 mm])
+    v3 = rect(40 mm, 40 mm, center: [13120 mm, 13355 mm])
+    v4 = rect(40 mm, 40 mm, center: [13120 mm, 14205 mm])
+  }
+  staanders = extrude(staanders_vorm, 1100 mm)
+
+  // Verticale spijlen met minder dan 100 mm tussenruimte
+  sketch spijlen_vorm on xy(2480 mm) {
+    v0 = rect(12 mm, 12 mm, center: [11128.6 mm, 13355 mm])
+    v1 = rect(12 mm, 12 mm, center: [11223.1 mm, 13355 mm])
+    v2 = rect(12 mm, 12 mm, center: [11317.7 mm, 13355 mm])
+    v3 = rect(12 mm, 12 mm, center: [11412.3 mm, 13355 mm])
+    v4 = rect(12 mm, 12 mm, center: [11506.9 mm, 13355 mm])
+    v5 = rect(12 mm, 12 mm, center: [11601.4 mm, 13355 mm])
+    v6 = rect(12 mm, 12 mm, center: [11818.6 mm, 13355 mm])
+    v7 = rect(12 mm, 12 mm, center: [11913.1 mm, 13355 mm])
+    v8 = rect(12 mm, 12 mm, center: [12007.7 mm, 13355 mm])
+    v9 = rect(12 mm, 12 mm, center: [12102.3 mm, 13355 mm])
+    v10 = rect(12 mm, 12 mm, center: [12196.9 mm, 13355 mm])
+    v11 = rect(12 mm, 12 mm, center: [12291.4 mm, 13355 mm])
+    v12 = rect(12 mm, 12 mm, center: [12512.9 mm, 13355 mm])
+    v13 = rect(12 mm, 12 mm, center: [12611.7 mm, 13355 mm])
+    v14 = rect(12 mm, 12 mm, center: [12710.6 mm, 13355 mm])
+    v15 = rect(12 mm, 12 mm, center: [12809.4 mm, 13355 mm])
+    v16 = rect(12 mm, 12 mm, center: [12908.3 mm, 13355 mm])
+    v17 = rect(12 mm, 12 mm, center: [13007.1 mm, 13355 mm])
+    v18 = rect(12 mm, 12 mm, center: [13120 mm, 13460.3 mm])
+    v19 = rect(12 mm, 12 mm, center: [13120 mm, 13551.7 mm])
+    v20 = rect(12 mm, 12 mm, center: [13120 mm, 13643 mm])
+    v21 = rect(12 mm, 12 mm, center: [13120 mm, 13734.3 mm])
+    v22 = rect(12 mm, 12 mm, center: [13120 mm, 13825.7 mm])
+    v23 = rect(12 mm, 12 mm, center: [13120 mm, 13917 mm])
+    v24 = rect(12 mm, 12 mm, center: [13120 mm, 14008.3 mm])
+    v25 = rect(12 mm, 12 mm, center: [13120 mm, 14099.7 mm])
+  }
+  spijlen = extrude(spijlen_vorm, 980 mm)
+
+  // Onderregel van het hek
+  sketch onderregel_vorm on xy(2440 mm) {
+    v0 = rect(2100 mm, 30 mm, center: [12070 mm, 13355 mm])
+    v1 = rect(30 mm, 850 mm, center: [13120 mm, 13775 mm])
+  }
+  onderregel = extrude(onderregel_vorm, 40 mm)
+
+  // Bovenregel op 1100 mm boven de vloer
+  sketch bovenregel_vorm on xy(3460 mm) {
+    v0 = rect(2100 mm, 30 mm, center: [12070 mm, 13355 mm])
+    v1 = rect(30 mm, 850 mm, center: [13120 mm, 13775 mm])
+  }
+  bovenregel = extrude(bovenregel_vorm, 40 mm)
+
+  // Schuine leuning aan de open zijde, 900 mm boven de treden
+  sketch trapleuning_vorm on xz(-13415 mm) {
+    v0 = polygon([[13113 mm, 1038.9 mm], [13113 mm, 1078.9 mm], [11003 mm, 3300 mm], [11003 mm, 3260 mm]])
+  }
+  trapleuning = extrude(trapleuning_vorm, 33 mm)
+
+  // Spijlen onder de trapleuning, minder dan 100 mm uit elkaar
+  sketch trapspijlen_vorm on xz(-13401 mm) {
+    v0 = polygon([[11082.4 mm, 2316.4 mm], [11094.4 mm, 2303.8 mm], [11094.4 mm, 3183.8 mm], [11082.4 mm, 3196.4 mm]])
+    v1 = polygon([[11173.8 mm, 2220.2 mm], [11185.8 mm, 2207.6 mm], [11185.8 mm, 3087.6 mm], [11173.8 mm, 3100.2 mm]])
+    v2 = polygon([[11265.2 mm, 2124 mm], [11277.2 mm, 2111.4 mm], [11277.2 mm, 2991.4 mm], [11265.2 mm, 3004 mm]])
+    v3 = polygon([[11356.6 mm, 2027.8 mm], [11368.6 mm, 2015.2 mm], [11368.6 mm, 2895.2 mm], [11356.6 mm, 2907.8 mm]])
+    v4 = polygon([[11448 mm, 1931.6 mm], [11460 mm, 1919 mm], [11460 mm, 2799 mm], [11448 mm, 2811.6 mm]])
+    v5 = polygon([[11539.3 mm, 1835.4 mm], [11551.3 mm, 1822.8 mm], [11551.3 mm, 2702.8 mm], [11539.3 mm, 2715.4 mm]])
+    v6 = polygon([[11630.7 mm, 1739.2 mm], [11642.7 mm, 1726.6 mm], [11642.7 mm, 2606.6 mm], [11630.7 mm, 2619.2 mm]])
+    v7 = polygon([[11722.1 mm, 1643 mm], [11734.1 mm, 1630.4 mm], [11734.1 mm, 2510.4 mm], [11722.1 mm, 2523 mm]])
+    v8 = polygon([[11813.5 mm, 1546.8 mm], [11825.5 mm, 1534.2 mm], [11825.5 mm, 2414.2 mm], [11813.5 mm, 2426.8 mm]])
+    v9 = polygon([[11904.9 mm, 1450.6 mm], [11916.9 mm, 1438 mm], [11916.9 mm, 2318 mm], [11904.9 mm, 2330.6 mm]])
+    v10 = polygon([[11996.3 mm, 1354.4 mm], [12008.3 mm, 1341.8 mm], [12008.3 mm, 2221.8 mm], [11996.3 mm, 2234.4 mm]])
+    v11 = polygon([[12087.7 mm, 1258.2 mm], [12099.7 mm, 1245.6 mm], [12099.7 mm, 2125.6 mm], [12087.7 mm, 2138.2 mm]])
+    v12 = polygon([[12179.1 mm, 1162 mm], [12191.1 mm, 1149.4 mm], [12191.1 mm, 2029.4 mm], [12179.1 mm, 2042 mm]])
+    v13 = polygon([[12270.5 mm, 1065.8 mm], [12282.5 mm, 1053.2 mm], [12282.5 mm, 1933.2 mm], [12270.5 mm, 1945.8 mm]])
+    v14 = polygon([[12361.9 mm, 969.6 mm], [12373.9 mm, 957 mm], [12373.9 mm, 1837 mm], [12361.9 mm, 1849.6 mm]])
+    v15 = polygon([[12453.3 mm, 873.4 mm], [12465.3 mm, 860.8 mm], [12465.3 mm, 1740.8 mm], [12453.3 mm, 1753.4 mm]])
+    v16 = polygon([[12544.7 mm, 777.2 mm], [12556.7 mm, 764.6 mm], [12556.7 mm, 1644.6 mm], [12544.7 mm, 1657.2 mm]])
+    v17 = polygon([[12636 mm, 681 mm], [12648 mm, 668.4 mm], [12648 mm, 1548.4 mm], [12636 mm, 1561 mm]])
+    v18 = polygon([[12727.4 mm, 584.8 mm], [12739.4 mm, 572.2 mm], [12739.4 mm, 1452.2 mm], [12727.4 mm, 1464.8 mm]])
+    v19 = polygon([[12818.8 mm, 488.6 mm], [12830.8 mm, 476 mm], [12830.8 mm, 1356 mm], [12818.8 mm, 1368.6 mm]])
+    v20 = polygon([[12910.2 mm, 392.4 mm], [12922.2 mm, 379.8 mm], [12922.2 mm, 1259.8 mm], [12910.2 mm, 1272.4 mm]])
+    v21 = polygon([[13001.6 mm, 296.2 mm], [13013.6 mm, 283.6 mm], [13013.6 mm, 1163.6 mm], [13001.6 mm, 1176.2 mm]])
+  }
+  trapspijlen = extrude(trapspijlen_vorm, 12 mm)
+
+  // Paal aan de voet van de trap
+  sketch trappaal_vorm on xy {
+    v0 = rect(40 mm, 50 mm, center: [13116 mm, 13375 mm])
+  }
+  trappaal = extrude(trappaal_vorm, 1120 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

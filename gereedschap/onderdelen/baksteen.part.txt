@@ -1,0 +1,82 @@
+partdown 3
+part "Baksteen gevels" {
+  material "Brick" (density: 1800 kg/m3)
+  color "#cdbd98"
+  made by "bricklaying"
+
+  // Buitenblad van de muziekzaal, met de schuine hoek
+  sketch muziekzaal_vorm on xy {
+    v0 = polygon([[0, 14830 mm], [0, 3420 mm], [3420 mm, 0], [3990 mm, 0], [3990 mm, 110 mm], [3465.6 mm, 110 mm], [110 mm, 3465.6 mm], [110 mm, 14720 mm], [14760 mm, 14720 mm], [14760 mm, 14830 mm]])
+    v1 = rect(110 mm, 14730 mm, center: [14705 mm, 7365 mm])
+    v2 = rect(350 mm, 110 mm, center: [14485 mm, 55 mm])
+  }
+  muziekzaal = extrude(muziekzaal_vorm, 4200 mm)
+
+  // Buitenblad van de sportzaal
+  sketch sportzaal_vorm on xy {
+    v0 = rect(10760 mm, 110 mm, center: [28360 mm, 7955 mm])
+    v1 = rect(10760 mm, 110 mm, center: [28360 mm, 28605 mm])
+    v2 = rect(110 mm, 20560 mm, center: [23035 mm, 18280 mm])
+    v3 = rect(110 mm, 20560 mm, center: [33685 mm, 18280 mm])
+  }
+  sportzaal = extrude(sportzaal_vorm, 5150 mm)
+
+  // Noordgevel van de muziekopslag
+  sketch opslag_vorm on xy {
+    v0 = rect(8220 mm, 110 mm, center: [18870 mm, 14415 mm])
+  }
+  opslag = extrude(opslag_vorm, 3250 mm)
+
+  // Hoge oostmuur die voorbij de voorgevel doorloopt
+  sketch oostmuur_vorm on xy {
+    v0 = rect(110 mm, 7970 mm, center: [38995 mm, 6075 mm])
+    v1 = rect(380 mm, 440 mm, center: [38860 mm, 2310 mm])
+  }
+  oostmuur = extrude(oostmuur_vorm, 3260 mm)
+
+  // Bovenste deel van de oostmuur, boven het lage dak uit
+  sketch oostmuur_kop_vorm on xy(3250 mm) {
+    v0 = rect(380 mm, 7970 mm, center: [38860 mm, 6075 mm])
+  }
+  oostmuur_kop = extrude(oostmuur_kop_vorm, 900 mm)
+
+  // Deuren en ramen van 0 tot 2200 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_1_vorm on xy(2200 mm) {
+    v0 = rect(400 mm, 1650 mm, center: [14570 mm, 12375 mm])
+    v1 = rect(400 mm, 1650 mm, center: [14570 mm, 9571 mm])
+    v2 = rect(400 mm, 1706 mm, center: [14570 mm, 6683 mm])
+    v3 = rect(900 mm, 400 mm, center: [31830 mm, 28470 mm])
+    v4 = rect(1000 mm, 400 mm, center: [25460 mm, 8090 mm])
+    v5 = rect(1000 mm, 400 mm, center: [28960 mm, 8090 mm])
+    v6 = rect(900 mm, 400 mm, center: [27210 mm, 8090 mm])
+    v7 = rect(900 mm, 400 mm, center: [31010 mm, 8090 mm])
+    v8 = rect(400 mm, 1650 mm, center: [33550 mm, 25411 mm])
+    v9 = rect(400 mm, 920 mm, center: [38860 mm, 4755 mm])
+  }
+  opening_1 = cut(opening_1_vorm, depth: 2200 mm)
+
+  // Deuren en ramen van 0 tot 2500 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_2_vorm on xy(2500 mm) {
+    v0 = rect(400 mm, 8160 mm, center: [33550 mm, 17420 mm])
+    v1 = rect(400 mm, 3179 mm, center: [33550 mm, 11600.5 mm])
+  }
+  opening_2 = cut(opening_2_vorm, depth: 2500 mm)
+
+  // Deuren en ramen van 1000 tot 2200 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_3_vorm on xy(2200 mm) {
+    v0 = rect(400 mm, 1484 mm, center: [14570 mm, 4208 mm])
+  }
+  opening_3 = cut(opening_3_vorm, depth: 1200 mm)
+
+  // Deuren en ramen van 3950 tot 5065 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_4_vorm on xy(5065 mm) {
+    v0 = rect(400 mm, 16210 mm, center: [33550 mm, 18215 mm])
+    v1 = rect(400 mm, 1012 mm, center: [23170 mm, 24740 mm])
+    v2 = rect(400 mm, 1012 mm, center: [23170 mm, 21462 mm])
+    v3 = rect(400 mm, 990 mm, center: [23170 mm, 18151 mm])
+    v4 = rect(400 mm, 1023 mm, center: [23170 mm, 14867.5 mm])
+    v5 = rect(400 mm, 990 mm, center: [23170 mm, 11605 mm])
+  }
+  opening_4 = cut(opening_4_vorm, depth: 1115 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

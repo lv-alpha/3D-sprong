@@ -1,0 +1,44 @@
+partdown 3
+part "Garderobe" {
+  material "Timber" (density: 550 kg/m3)
+  color "#c89a55"
+  made by saw
+
+  // Kapstokplanken in de twee garderobes
+  sketch planken_vorm on xy(1650 mm) {
+    v0 = rect(3400 mm, 30 mm, center: [16800 mm, 8035 mm])
+    v1 = rect(2200 mm, 30 mm, center: [34400 mm, 6065 mm])
+  }
+  planken = extrude(planken_vorm, 130 mm)
+
+  // Bovenplanken
+  sketch hoedenplank_vorm on xy(1780 mm) {
+    v0 = rect(3400 mm, 280 mm, center: [16800 mm, 7910 mm])
+    v1 = rect(2200 mm, 280 mm, center: [34400 mm, 6190 mm])
+  }
+  hoedenplank = extrude(hoedenplank_vorm, 30 mm)
+
+  // Haken voor jassen
+  sketch haken_vorm on xy(1680 mm) {
+    v0 = rect(20 mm, 95 mm, center: [15210 mm, 7977.5 mm])
+    v1 = rect(20 mm, 95 mm, center: [15510 mm, 7977.5 mm])
+    v2 = rect(20 mm, 95 mm, center: [15810 mm, 7977.5 mm])
+    v3 = rect(20 mm, 95 mm, center: [16110 mm, 7977.5 mm])
+    v4 = rect(20 mm, 95 mm, center: [16410 mm, 7977.5 mm])
+    v5 = rect(20 mm, 95 mm, center: [16710 mm, 7977.5 mm])
+    v6 = rect(20 mm, 95 mm, center: [17010 mm, 7977.5 mm])
+    v7 = rect(20 mm, 95 mm, center: [17310 mm, 7977.5 mm])
+    v8 = rect(20 mm, 95 mm, center: [17610 mm, 7977.5 mm])
+    v9 = rect(20 mm, 95 mm, center: [17910 mm, 7977.5 mm])
+    v10 = rect(20 mm, 95 mm, center: [18210 mm, 7977.5 mm])
+    v11 = rect(20 mm, 95 mm, center: [33410 mm, 6122.5 mm])
+    v12 = rect(20 mm, 95 mm, center: [33710 mm, 6122.5 mm])
+    v13 = rect(20 mm, 95 mm, center: [34010 mm, 6122.5 mm])
+    v14 = rect(20 mm, 95 mm, center: [34310 mm, 6122.5 mm])
+    v15 = rect(20 mm, 95 mm, center: [34610 mm, 6122.5 mm])
+    v16 = rect(20 mm, 95 mm, center: [34910 mm, 6122.5 mm])
+    v17 = rect(20 mm, 95 mm, center: [35210 mm, 6122.5 mm])
+  }
+  haken = extrude(haken_vorm, 20 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

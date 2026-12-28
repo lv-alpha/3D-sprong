@@ -1,0 +1,39 @@
+partdown 3
+part "Belijning parkeervakken" {
+  material "Road paint" (density: 1500 kg/m3)
+  color "#c9c4bd"
+  made by coat
+
+  // Dertien vakken langs de rijbaan, vier aan de noordzijde en vier aan de zuidzijde
+  sketch lijnen_vorm on xy(-50 mm) {
+    v0 = rect(80 mm, 31200 mm, center: [43990 mm, 18200 mm])
+    v1 = rect(80 mm, 31200 mm, center: [48540 mm, 18200 mm])
+    v2 = rect(4540 mm, 40 mm, center: [46270 mm, 2620 mm])
+    v3 = rect(4540 mm, 80 mm, center: [46270 mm, 5000 mm])
+    v4 = rect(4540 mm, 80 mm, center: [46270 mm, 7400 mm])
+    v5 = rect(4540 mm, 80 mm, center: [46270 mm, 9800 mm])
+    v6 = rect(4540 mm, 80 mm, center: [46270 mm, 12200 mm])
+    v7 = rect(4540 mm, 80 mm, center: [46270 mm, 14600 mm])
+    v8 = rect(4540 mm, 80 mm, center: [46270 mm, 17000 mm])
+    v9 = rect(4540 mm, 80 mm, center: [46270 mm, 19400 mm])
+    v10 = rect(4540 mm, 80 mm, center: [46270 mm, 21800 mm])
+    v11 = rect(4540 mm, 80 mm, center: [46270 mm, 24200 mm])
+    v12 = rect(4540 mm, 80 mm, center: [46270 mm, 26600 mm])
+    v13 = rect(4540 mm, 80 mm, center: [46270 mm, 29000 mm])
+    v14 = rect(4540 mm, 80 mm, center: [46270 mm, 31400 mm])
+    v15 = rect(4540 mm, 80 mm, center: [46270 mm, 33760 mm])
+    v16 = rect(9950 mm, 80 mm, center: [43875 mm, -1600 mm])
+    v17 = rect(80 mm, 3960 mm, center: [41350 mm, -3580 mm])
+    v18 = rect(80 mm, 3960 mm, center: [43850 mm, -3580 mm])
+    v19 = rect(80 mm, 3960 mm, center: [46350 mm, -3580 mm])
+    v20 = rect(80 mm, 3960 mm, center: [48810 mm, -3580 mm])
+    v21 = rect(80 mm, 9950 mm, center: [36240 mm, 34175 mm])
+    v22 = rect(4900 mm, 80 mm, center: [33790 mm, 29240 mm])
+    v23 = rect(4900 mm, 80 mm, center: [33790 mm, 31700 mm])
+    v24 = rect(4900 mm, 80 mm, center: [33790 mm, 34150 mm])
+    v25 = rect(4900 mm, 80 mm, center: [33790 mm, 36600 mm])
+    v26 = rect(4900 mm, 80 mm, center: [33790 mm, 39100 mm])
+  }
+  lijnen = extrude(lijnen_vorm, 8 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

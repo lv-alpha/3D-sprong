@@ -1,0 +1,13 @@
+partdown 3
+part "Houten sportvloer" {
+  material "Timber" (density: 550 kg/m3)
+  color "#c08e3e"
+  made by saw
+
+  // Bestaande houten vloer van de sportzaal
+  sketch vloer_vorm on xy(-250 mm) {
+    v0 = rect(10760 mm, 20760 mm, center: [28360 mm, 18280 mm])
+  }
+  vloer = extrude(vloer_vorm, 250 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

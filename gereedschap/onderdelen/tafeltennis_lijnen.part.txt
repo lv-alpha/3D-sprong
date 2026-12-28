@@ -1,0 +1,42 @@
+partdown 3
+part "Belijning tafels" {
+  material "Paint" (density: 1200 kg/m3)
+  color "#f7f7f7"
+  made by coat
+
+  // Witte randen en middenlijn
+  sketch lijnen_vorm on xy(760 mm) {
+    v0 = rect(2740 mm, 20 mm, center: [28360 mm, 24977.5 mm])
+    v1 = rect(2740 mm, 20 mm, center: [28360 mm, 26482.5 mm])
+    v2 = rect(20 mm, 1525 mm, center: [27000 mm, 25730 mm])
+    v3 = rect(20 mm, 1525 mm, center: [29720 mm, 25730 mm])
+    v4 = rect(1355 mm, 8 mm, center: [27667.5 mm, 25730 mm])
+    v5 = rect(1355 mm, 8 mm, center: [29052.5 mm, 25730 mm])
+    v6 = rect(2740 mm, 20 mm, center: [28360 mm, 19977.5 mm])
+    v7 = rect(2740 mm, 20 mm, center: [28360 mm, 21482.5 mm])
+    v8 = rect(20 mm, 1525 mm, center: [27000 mm, 20730 mm])
+    v9 = rect(20 mm, 1525 mm, center: [29720 mm, 20730 mm])
+    v10 = rect(1355 mm, 8 mm, center: [27667.5 mm, 20730 mm])
+    v11 = rect(1355 mm, 8 mm, center: [29052.5 mm, 20730 mm])
+    v12 = rect(2740 mm, 20 mm, center: [28360 mm, 14977.5 mm])
+    v13 = rect(2740 mm, 20 mm, center: [28360 mm, 16482.5 mm])
+    v14 = rect(20 mm, 1525 mm, center: [27000 mm, 15730 mm])
+    v15 = rect(20 mm, 1525 mm, center: [29720 mm, 15730 mm])
+    v16 = rect(1355 mm, 8 mm, center: [27667.5 mm, 15730 mm])
+    v17 = rect(1355 mm, 8 mm, center: [29052.5 mm, 15730 mm])
+    v18 = rect(2740 mm, 20 mm, center: [28360 mm, 9977.5 mm])
+    v19 = rect(2740 mm, 20 mm, center: [28360 mm, 11482.5 mm])
+    v20 = rect(20 mm, 1525 mm, center: [27000 mm, 10730 mm])
+    v21 = rect(20 mm, 1525 mm, center: [29720 mm, 10730 mm])
+    v22 = rect(1355 mm, 8 mm, center: [27667.5 mm, 10730 mm])
+    v23 = rect(1355 mm, 8 mm, center: [29052.5 mm, 10730 mm])
+    v24 = rect(20 mm, 2740 mm, center: [29372.5 mm, 18230 mm])
+    v25 = rect(20 mm, 2740 mm, center: [27867.5 mm, 18230 mm])
+    v26 = rect(1525 mm, 20 mm, center: [28620 mm, 16870 mm])
+    v27 = rect(1525 mm, 20 mm, center: [28620 mm, 19590 mm])
+    v28 = rect(8 mm, 1355 mm, center: [28620 mm, 17537.5 mm])
+    v29 = rect(8 mm, 1355 mm, center: [28620 mm, 18922.5 mm])
+  }
+  lijnen = extrude(lijnen_vorm, 3 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

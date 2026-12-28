@@ -1,0 +1,152 @@
+partdown 3
+part "Horizontale houten gevelbekleding" {
+  material "Timber" (density: 550 kg/m3)
+  color "#7a4e20"
+  made by saw
+
+  // Houten bekleding rond kantine, entree en kleedruimte
+  sketch gevel_vorm on xy {
+    v0 = rect(2766 mm, 40 mm, center: [23753 mm, 500 mm])
+    v1 = rect(40 mm, 2050 mm, center: [25116 mm, 1505 mm])
+    v2 = rect(13574 mm, 40 mm, center: [31883 mm, 2550 mm])
+    v3 = rect(40 mm, 18280 mm, center: [39030 mm, 19200 mm])
+    v4 = rect(5310 mm, 40 mm, center: [36395 mm, 28320 mm])
+  }
+  gevel = extrude(gevel_vorm, 3250 mm)
+
+  // Deuren en ramen van 0 tot 2200 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_1_vorm on xy(2200 mm) {
+    v0 = rect(400 mm, 1055 mm, center: [38860 mm, 20922.5 mm])
+  }
+  opening_1 = cut(opening_1_vorm, depth: 2200 mm)
+
+  // Deuren en ramen van 0 tot 2950 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_2_vorm on xy(2950 mm) {
+    v0 = rect(2160 mm, 370 mm, center: [26520 mm, 2705 mm])
+  }
+  opening_2 = cut(opening_2_vorm, depth: 2950 mm)
+
+  // Deuren en ramen van 0 tot 3115 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_3_vorm on xy(3115 mm) {
+    v0 = rect(400 mm, 6340 mm, center: [38860 mm, 16510 mm])
+  }
+  opening_3 = cut(opening_3_vorm, depth: 3115 mm)
+
+  // Deuren en ramen van 2450 tot 3250 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_4_vorm on xy(3250 mm) {
+    v0 = rect(10970 mm, 370 mm, center: [33185 mm, 2705 mm])
+  }
+  opening_4 = cut(opening_4_vorm, depth: 800 mm)
+
+  // Verborgen deur in de houten oostgevel
+  sketch deur_vorm on yz(39012 mm) {
+    v0 = rect(1025 mm, 2180 mm, center: [20922.5 mm, 1100 mm])
+  }
+  deur = extrude(deur_vorm, 33 mm)
+
+  // Schaduwlijnen van de horizontale planken
+  sketch groeven_zuid_vorm on xz(-470 mm) {
+    v0 = rect(2900 mm, 22 mm, center: [23750 mm, 211 mm])
+    v1 = rect(2900 mm, 22 mm, center: [23750 mm, 411 mm])
+    v2 = rect(2900 mm, 22 mm, center: [23750 mm, 611 mm])
+    v3 = rect(2900 mm, 22 mm, center: [23750 mm, 811 mm])
+    v4 = rect(2900 mm, 22 mm, center: [23750 mm, 1011 mm])
+    v5 = rect(2900 mm, 22 mm, center: [23750 mm, 1211 mm])
+    v6 = rect(2900 mm, 22 mm, center: [23750 mm, 1411 mm])
+    v7 = rect(2900 mm, 22 mm, center: [23750 mm, 1611 mm])
+    v8 = rect(2900 mm, 22 mm, center: [23750 mm, 1811 mm])
+    v9 = rect(2900 mm, 22 mm, center: [23750 mm, 2011 mm])
+    v10 = rect(2900 mm, 22 mm, center: [23750 mm, 2211 mm])
+    v11 = rect(2900 mm, 22 mm, center: [23750 mm, 2411 mm])
+    v12 = rect(2900 mm, 22 mm, center: [23750 mm, 2611 mm])
+    v13 = rect(2900 mm, 22 mm, center: [23750 mm, 2811 mm])
+    v14 = rect(2900 mm, 22 mm, center: [23750 mm, 3011 mm])
+    v15 = rect(2900 mm, 22 mm, center: [23750 mm, 3211 mm])
+  }
+  groeven_zuid = cut(groeven_zuid_vorm, depth: 20 mm)
+
+  // Schaduwlijnen naast en onder de bovenramen
+  sketch groeven_entree_vorm on xz(-2520 mm) {
+    v0 = rect(13530 mm, 22 mm, center: [31905 mm, 211 mm])
+    v1 = rect(13530 mm, 22 mm, center: [31905 mm, 411 mm])
+    v2 = rect(13530 mm, 22 mm, center: [31905 mm, 611 mm])
+    v3 = rect(13530 mm, 22 mm, center: [31905 mm, 811 mm])
+    v4 = rect(13530 mm, 22 mm, center: [31905 mm, 1011 mm])
+    v5 = rect(13530 mm, 22 mm, center: [31905 mm, 1211 mm])
+    v6 = rect(13530 mm, 22 mm, center: [31905 mm, 1411 mm])
+    v7 = rect(13530 mm, 22 mm, center: [31905 mm, 1611 mm])
+    v8 = rect(13530 mm, 22 mm, center: [31905 mm, 1811 mm])
+    v9 = rect(13530 mm, 22 mm, center: [31905 mm, 2011 mm])
+    v10 = rect(13530 mm, 22 mm, center: [31905 mm, 2211 mm])
+    v11 = rect(13530 mm, 22 mm, center: [31905 mm, 2411 mm])
+    v12 = rect(13530 mm, 22 mm, center: [31905 mm, 2611 mm])
+    v13 = rect(13530 mm, 22 mm, center: [31905 mm, 2811 mm])
+    v14 = rect(13530 mm, 22 mm, center: [31905 mm, 3011 mm])
+    v15 = rect(13530 mm, 22 mm, center: [31905 mm, 3211 mm])
+  }
+  groeven_entree = cut(groeven_entree_vorm, depth: 20 mm)
+
+  // Schaduwlijnen op de zijkant van de entreehoek
+  sketch groeven_west_vorm on yz(25146 mm) {
+    v0 = rect(2125 mm, 22 mm, center: [1462.5 mm, 211 mm])
+    v1 = rect(2125 mm, 22 mm, center: [1462.5 mm, 411 mm])
+    v2 = rect(2125 mm, 22 mm, center: [1462.5 mm, 611 mm])
+    v3 = rect(2125 mm, 22 mm, center: [1462.5 mm, 811 mm])
+    v4 = rect(2125 mm, 22 mm, center: [1462.5 mm, 1011 mm])
+    v5 = rect(2125 mm, 22 mm, center: [1462.5 mm, 1211 mm])
+    v6 = rect(2125 mm, 22 mm, center: [1462.5 mm, 1411 mm])
+    v7 = rect(2125 mm, 22 mm, center: [1462.5 mm, 1611 mm])
+    v8 = rect(2125 mm, 22 mm, center: [1462.5 mm, 1811 mm])
+    v9 = rect(2125 mm, 22 mm, center: [1462.5 mm, 2011 mm])
+    v10 = rect(2125 mm, 22 mm, center: [1462.5 mm, 2211 mm])
+    v11 = rect(2125 mm, 22 mm, center: [1462.5 mm, 2411 mm])
+    v12 = rect(2125 mm, 22 mm, center: [1462.5 mm, 2611 mm])
+    v13 = rect(2125 mm, 22 mm, center: [1462.5 mm, 2811 mm])
+    v14 = rect(2125 mm, 22 mm, center: [1462.5 mm, 3011 mm])
+    v15 = rect(2125 mm, 22 mm, center: [1462.5 mm, 3211 mm])
+  }
+  groeven_west = cut(groeven_west_vorm, depth: 20 mm)
+
+  // Schaduwlijnen op de oostgevel
+  sketch groeven_oost_vorm on yz(39060 mm) {
+    v0 = rect(18340 mm, 22 mm, center: [19230 mm, 211 mm])
+    v1 = rect(18340 mm, 22 mm, center: [19230 mm, 411 mm])
+    v2 = rect(18340 mm, 22 mm, center: [19230 mm, 611 mm])
+    v3 = rect(18340 mm, 22 mm, center: [19230 mm, 811 mm])
+    v4 = rect(18340 mm, 22 mm, center: [19230 mm, 1011 mm])
+    v5 = rect(18340 mm, 22 mm, center: [19230 mm, 1211 mm])
+    v6 = rect(18340 mm, 22 mm, center: [19230 mm, 1411 mm])
+    v7 = rect(18340 mm, 22 mm, center: [19230 mm, 1611 mm])
+    v8 = rect(18340 mm, 22 mm, center: [19230 mm, 1811 mm])
+    v9 = rect(18340 mm, 22 mm, center: [19230 mm, 2011 mm])
+    v10 = rect(18340 mm, 22 mm, center: [19230 mm, 2211 mm])
+    v11 = rect(18340 mm, 22 mm, center: [19230 mm, 2411 mm])
+    v12 = rect(18340 mm, 22 mm, center: [19230 mm, 2611 mm])
+    v13 = rect(18340 mm, 22 mm, center: [19230 mm, 2811 mm])
+    v14 = rect(18340 mm, 22 mm, center: [19230 mm, 3011 mm])
+    v15 = rect(18340 mm, 22 mm, center: [19230 mm, 3211 mm])
+  }
+  groeven_oost = cut(groeven_oost_vorm, depth: 24 mm)
+
+  // Schaduwlijnen op de noordgevel
+  sketch groeven_noord_vorm on xz(-28330 mm) {
+    v0 = rect(5360 mm, 22 mm, center: [36420 mm, 211 mm])
+    v1 = rect(5360 mm, 22 mm, center: [36420 mm, 411 mm])
+    v2 = rect(5360 mm, 22 mm, center: [36420 mm, 611 mm])
+    v3 = rect(5360 mm, 22 mm, center: [36420 mm, 811 mm])
+    v4 = rect(5360 mm, 22 mm, center: [36420 mm, 1011 mm])
+    v5 = rect(5360 mm, 22 mm, center: [36420 mm, 1211 mm])
+    v6 = rect(5360 mm, 22 mm, center: [36420 mm, 1411 mm])
+    v7 = rect(5360 mm, 22 mm, center: [36420 mm, 1611 mm])
+    v8 = rect(5360 mm, 22 mm, center: [36420 mm, 1811 mm])
+    v9 = rect(5360 mm, 22 mm, center: [36420 mm, 2011 mm])
+    v10 = rect(5360 mm, 22 mm, center: [36420 mm, 2211 mm])
+    v11 = rect(5360 mm, 22 mm, center: [36420 mm, 2411 mm])
+    v12 = rect(5360 mm, 22 mm, center: [36420 mm, 2611 mm])
+    v13 = rect(5360 mm, 22 mm, center: [36420 mm, 2811 mm])
+    v14 = rect(5360 mm, 22 mm, center: [36420 mm, 3011 mm])
+    v15 = rect(5360 mm, 22 mm, center: [36420 mm, 3211 mm])
+  }
+  groeven_noord = cut(groeven_noord_vorm, depth: 20 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

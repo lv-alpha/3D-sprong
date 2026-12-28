@@ -1,0 +1,13 @@
+partdown 3
+part "Rijbaan en parkeren" {
+  material "Asphalt" (density: 2300 kg/m3)
+  color "#4a1a18"
+  made by "paving"
+
+  // Donkerrode verharding met parkeerplaats. Contour geschat uit het 3D-beeld
+  sketch asfalt_vorm on xy(-350 mm) {
+    v0 = polygon([[38850 mm, -5600 mm], [49150 mm, -5600 mm], [51100 mm, -2400 mm], [50500 mm, 2600 mm], [48600 mm, 2600 mm], [48600 mm, 33800 mm], [42200 mm, 33800 mm], [41000 mm, 35400 mm], [40900 mm, 40400 mm], [36360 mm, 40000 mm], [36360 mm, 39200 mm], [31300 mm, 39200 mm], [31300 mm, 29150 mm], [39050 mm, 29150 mm], [39050 mm, 2090 mm], [38670 mm, 2090 mm], [38670 mm, -1500 mm], [38850 mm, -1500 mm]])
+  }
+  asfalt = extrude(asfalt_vorm, 300 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

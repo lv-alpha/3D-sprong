@@ -1,0 +1,44 @@
+partdown 3
+part "Witte binnendeuren" {
+  material "Timber" (density: 550 kg/m3)
+  color "#d9dadb"
+  made by saw
+
+  // Enkele deuren in de lage bouw
+  sketch horizontaal_vorm on xy(10 mm) {
+    v0 = rect(830 mm, 45 mm, center: [19835 mm, 8142.5 mm])
+    v1 = rect(860 mm, 45 mm, center: [22290 mm, 8142.5 mm])
+    v2 = rect(680 mm, 45 mm, center: [21430 mm, 9842.5 mm])
+    v3 = rect(680 mm, 45 mm, center: [22500 mm, 9842.5 mm])
+    v4 = rect(860 mm, 45 mm, center: [21960 mm, 5497.5 mm])
+    v5 = rect(860 mm, 45 mm, center: [24260 mm, 5057.5 mm])
+    v6 = rect(835 mm, 45 mm, center: [29162.5 mm, 6002.5 mm])
+    v7 = rect(833 mm, 45 mm, center: [31083.5 mm, 6002.5 mm])
+    v8 = rect(680 mm, 45 mm, center: [28250 mm, 4312.5 mm])
+    v9 = rect(730 mm, 45 mm, center: [29275 mm, 4312.5 mm])
+    v10 = rect(660 mm, 45 mm, center: [36210 mm, 8002.5 mm])
+    v11 = rect(700 mm, 45 mm, center: [37140 mm, 8002.5 mm])
+    v12 = rect(680 mm, 45 mm, center: [38150 mm, 8002.5 mm])
+    v13 = rect(826 mm, 45 mm, center: [37647 mm, 24192.5 mm])
+  }
+  horizontaal = extrude(horizontaal_vorm, 2130 mm)
+
+  // Enkele deuren in de dwarswanden
+  sketch verticaal_vorm on xy(10 mm) {
+    v0 = rect(45 mm, 805 mm, center: [23037.5 mm, 1622.5 mm])
+    v1 = rect(45 mm, 680 mm, center: [34262.5 mm, 5400 mm])
+    v2 = rect(45 mm, 680 mm, center: [34262.5 mm, 4390 mm])
+    v3 = rect(45 mm, 680 mm, center: [34262.5 mm, 3350 mm])
+    v4 = rect(45 mm, 840 mm, center: [35722.5 mm, 10240 mm])
+  }
+  verticaal = extrude(verticaal_vorm, 2130 mm)
+
+  // Deuren van de hal naar de sportzaal en de nooduitgang
+  sketch zaal_vorm on xy(10 mm) {
+    v0 = rect(880 mm, 50 mm, center: [27210 mm, 8125 mm])
+    v1 = rect(880 mm, 50 mm, center: [31010 mm, 8125 mm])
+    v2 = rect(880 mm, 50 mm, center: [31830 mm, 28505 mm])
+  }
+  zaal = extrude(zaal_vorm, 2180 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

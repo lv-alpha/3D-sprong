@@ -1,0 +1,27 @@
+partdown 3
+part "Ruimtenamen op de vloer" {
+  material "Vinyl film" (density: 1300 kg/m3)
+  color "#ffffff"
+  made by cut
+
+  // Namen van de ruimten zoals in de plattegrond
+  sketch namen_vorm on xy {
+    v0 = text("muziek oefenruimte", height: 650 mm, font: bold, at: [7300 mm, 7800 mm], align: center)
+    v1 = text("opslag muziek", height: 360 mm, font: bold, at: [20050 mm, 12400 mm], align: center)
+    v2 = text("opslag muziek", height: 300 mm, font: bold, at: [17000 mm, 9900 mm], align: center)
+    v3 = text("gang", height: 380 mm, font: bold, at: [18000 mm, 6900 mm], align: center)
+    v4 = text("hal", height: 380 mm, font: bold, at: [25300 mm, 6600 mm], align: center)
+    v5 = text("kleedruimte heren", height: 210 mm, font: bold, at: [37220 mm, 11600 mm], align: center)
+    v6 = text("kleedruimte dames", height: 300 mm, font: bold, at: [32030 mm, 4300 mm], align: center)
+    v7 = text("techniek", height: 280 mm, font: bold, at: [37450 mm, 3250 mm], align: center)
+    v8 = text("portaal", height: 280 mm, font: bold, at: [26540 mm, 3850 mm], align: center)
+    v9 = text("keuken", height: 230 mm, font: bold, at: [37500 mm, 22900 mm], align: center)
+    v10 = text("berging", height: 300 mm, font: bold, at: [35150 mm, 25000 mm], align: center)
+    v11 = text("voorraad", height: 190 mm, font: bold, at: [37360 mm, 25600 mm], align: center)
+    v12 = text("gang", height: 330 mm, font: bold, at: [32300 mm, 6850 mm], align: center)
+    v13 = text("kantine FTTC", height: 260 mm, font: bold, at: [35330 mm, 14300 mm], align: center)
+    v14 = text("bar", height: 200 mm, font: bold, at: [36100 mm, 20420 mm], align: center)
+  }
+  namen = extrude(namen_vorm, 6 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

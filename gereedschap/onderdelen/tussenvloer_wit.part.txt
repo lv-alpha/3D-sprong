@@ -1,0 +1,72 @@
+partdown 3
+part "Randbalk, borstwering en trap" {
+  material "Timber" (density: 550 kg/m3)
+  color "#e8e8e4"
+  made by saw
+
+  // Kolommen onder de randbalk. Schatting voor 5 kN/m2, te berekenen door een constructeur
+  sketch kolommen_vorm on xy {
+    v0 = rect(150 mm, 150 mm, center: [660 mm, 12570 mm])
+    v1 = rect(150 mm, 150 mm, center: [3880 mm, 12570 mm])
+    v2 = rect(150 mm, 150 mm, center: [7380 mm, 12570 mm])
+    v3 = rect(150 mm, 150 mm, center: [10880 mm, 12570 mm])
+  }
+  kolommen = extrude(kolommen_vorm, 2160 mm)
+
+  // Balk 140 x 240 mm langs de voorrand. Schatting voor 5 kN/m2, te berekenen door een constructeur
+  sketch randbalk_vorm on xy(2160 mm) {
+    v0 = rect(13600 mm, 140 mm, center: [7380 mm, 12570 mm])
+  }
+  randbalk = extrude(randbalk_vorm, 240 mm)
+
+  // Gesloten borstwering, 1100 mm boven de vloer
+  sketch borstwering_vorm on xy(2400 mm) {
+    v0 = rect(13600 mm, 60 mm, center: [7380 mm, 12610 mm])
+  }
+  borstwering = extrude(borstwering_vorm, 1100 mm)
+
+  // Schuine boom aan de open zijde van de trap
+  sketch trapbomen_vorm on xz(-13410 mm) {
+    v0 = polygon([[13093 mm, 0], [13093 mm, 200 mm], [10995 mm, 2400 mm], [10995 mm, 2078 mm], [12969 mm, 0]])
+  }
+  trapbomen = extrude(trapbomen_vorm, 25 mm)
+
+  // Schuine boom langs de muur
+  sketch trapbomen_muur_vorm on xz(-14225 mm) {
+    v0 = polygon([[13093 mm, 0], [13093 mm, 200 mm], [10995 mm, 2400 mm], [10995 mm, 2078 mm], [12969 mm, 0]])
+  }
+  trapbomen_muur = extrude(trapbomen_muur_vorm, 25 mm)
+
+  // Elf treden, aantrede 190 mm en optrede 200 mm
+  sketch treden_vorm on xz(-14200 mm) {
+    v0 = rect(230 mm, 35 mm, center: [12978 mm, 182.5 mm])
+    v1 = rect(230 mm, 35 mm, center: [12788 mm, 382.5 mm])
+    v2 = rect(230 mm, 35 mm, center: [12598 mm, 582.5 mm])
+    v3 = rect(230 mm, 35 mm, center: [12408 mm, 782.5 mm])
+    v4 = rect(230 mm, 35 mm, center: [12218 mm, 982.5 mm])
+    v5 = rect(230 mm, 35 mm, center: [12028 mm, 1182.5 mm])
+    v6 = rect(230 mm, 35 mm, center: [11838 mm, 1382.5 mm])
+    v7 = rect(230 mm, 35 mm, center: [11648 mm, 1582.5 mm])
+    v8 = rect(230 mm, 35 mm, center: [11458 mm, 1782.5 mm])
+    v9 = rect(230 mm, 35 mm, center: [11268 mm, 1982.5 mm])
+    v10 = rect(230 mm, 35 mm, center: [11078 mm, 2182.5 mm])
+  }
+  treden = extrude(treden_vorm, 790 mm)
+
+  // Dichte stootborden tussen de treden
+  sketch stootborden_vorm on xz(-14200 mm) {
+    v0 = rect(20 mm, 165 mm, center: [13063 mm, 82.5 mm])
+    v1 = rect(20 mm, 165 mm, center: [12873 mm, 282.5 mm])
+    v2 = rect(20 mm, 165 mm, center: [12683 mm, 482.5 mm])
+    v3 = rect(20 mm, 165 mm, center: [12493 mm, 682.5 mm])
+    v4 = rect(20 mm, 165 mm, center: [12303 mm, 882.5 mm])
+    v5 = rect(20 mm, 165 mm, center: [12113 mm, 1082.5 mm])
+    v6 = rect(20 mm, 165 mm, center: [11923 mm, 1282.5 mm])
+    v7 = rect(20 mm, 165 mm, center: [11733 mm, 1482.5 mm])
+    v8 = rect(20 mm, 165 mm, center: [11543 mm, 1682.5 mm])
+    v9 = rect(20 mm, 165 mm, center: [11353 mm, 1882.5 mm])
+    v10 = rect(20 mm, 165 mm, center: [11163 mm, 2082.5 mm])
+  }
+  stootborden = extrude(stootborden_vorm, 790 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Vloeren" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#6c7b8d"
+  made by cast
+
+  // Begane grond met blauwgrijze afwerking
+  sketch vloer_vorm on xy(-250 mm) {
+    v0 = polygon([[14760 mm, 14470 mm], [14760 mm, 480 mm], [25136 mm, 480 mm], [25136 mm, 2530 mm], [38670 mm, 2530 mm], [38670 mm, 2090 mm], [39050 mm, 2090 mm], [39050 mm, 28340 mm], [33740 mm, 28340 mm], [33740 mm, 7900 mm], [22980 mm, 7900 mm], [22980 mm, 14470 mm]])
+    v1 = polygon([[0, 14830 mm], [0, 3420 mm], [3420 mm, 0], [14760 mm, 0], [14760 mm, 14830 mm]])
+  }
+  vloer = extrude(vloer_vorm, 250 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

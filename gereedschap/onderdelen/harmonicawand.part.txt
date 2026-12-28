@@ -1,0 +1,13 @@
+partdown 3
+part "Harmonicawand" {
+  material "Timber" (density: 550 kg/m3)
+  color "#d9c49a"
+  made by saw
+
+  // Vouwwand tussen gang en foyer, half geopend zoals getekend
+  sketch wand_vorm on xy(20 mm) {
+    v0 = stroke([[16135 mm, 5940 mm], [17069 mm, 5520 mm], [18003 mm, 5940 mm], [18936 mm, 5520 mm], [19870 mm, 5940 mm], [20780 mm, 5520 mm]], width: 60 mm)
+  }
+  wand = extrude(wand_vorm, 2860 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

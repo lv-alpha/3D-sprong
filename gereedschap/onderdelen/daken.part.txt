@@ -1,0 +1,25 @@
+partdown 3
+part "Geisoleerde daken" {
+  material "Bitumen on insulation" (density: 120 kg/m3)
+  color "#858585"
+  made by layup
+
+  // Dak van de muziekzaal
+  sketch muziekzaal_vorm on xy(4200 mm) {
+    v0 = offset(polygon([[0, 14830 mm], [0, 3420 mm], [3420 mm, 0], [14760 mm, 0], [14760 mm, 14830 mm]]), -60 mm)
+  }
+  muziekzaal = extrude(muziekzaal_vorm, 730 mm)
+
+  // Dak van de sportzaal
+  sketch sportzaal_vorm on xy(5150 mm) {
+    v0 = offset(rect(10760 mm, 20760 mm, center: [28360 mm, 18280 mm]), -60 mm)
+  }
+  sportzaal = extrude(sportzaal_vorm, 730 mm)
+
+  // Laag dak met luifel boven de entree
+  sketch laag_vorm on xy(3250 mm) {
+    v0 = polygon([[14760 mm, 250 mm], [28450 mm, 250 mm], [30450 mm, 2270 mm], [38670 mm, 2270 mm], [38670 mm, 10060 mm], [39010 mm, 10060 mm], [39010 mm, 28300 mm], [33740 mm, 28300 mm], [33740 mm, 7900 mm], [22980 mm, 7900 mm], [22980 mm, 14350 mm], [14760 mm, 14350 mm]])
+  }
+  laag = extrude(laag_vorm, 640 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

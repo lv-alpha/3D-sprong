@@ -1,0 +1,53 @@
+partdown 3
+part "Okergele deuren" {
+  material "Timber" (density: 550 kg/m3)
+  color "#b8821a"
+  made by saw
+
+  // Dubbele deuren naar de zalen
+  sketch zaaldeuren_vorm on xy(10 mm) {
+    v0 = rect(50 mm, 810 mm, center: [14565 mm, 11965 mm])
+    v1 = rect(50 mm, 810 mm, center: [14565 mm, 12785 mm])
+    v2 = rect(50 mm, 810 mm, center: [14565 mm, 9161 mm])
+    v3 = rect(50 mm, 810 mm, center: [14565 mm, 9981 mm])
+    v4 = rect(50 mm, 838 mm, center: [14565 mm, 6259 mm])
+    v5 = rect(50 mm, 838 mm, center: [14565 mm, 7107 mm])
+    v6 = rect(50 mm, 810 mm, center: [33505 mm, 25001 mm])
+    v7 = rect(50 mm, 810 mm, center: [33505 mm, 25821 mm])
+  }
+  zaaldeuren = extrude(zaaldeuren_vorm, 2180 mm)
+
+  // Dubbele deuren in de gangen
+  sketch gangdeuren_vorm on xy(10 mm) {
+    v0 = rect(50 mm, 810 mm, center: [20880 mm, 6515 mm])
+    v1 = rect(50 mm, 810 mm, center: [20880 mm, 7335 mm])
+    v2 = rect(50 mm, 785 mm, center: [30336 mm, 6502.5 mm])
+    v3 = rect(50 mm, 785 mm, center: [30336 mm, 7297.5 mm])
+    v4 = rect(50 mm, 785 mm, center: [25380 mm, 3642.5 mm])
+    v5 = rect(50 mm, 785 mm, center: [25380 mm, 4437.5 mm])
+    v6 = rect(790 mm, 50 mm, center: [34305 mm, 13265 mm])
+    v7 = rect(790 mm, 50 mm, center: [35105 mm, 13265 mm])
+  }
+  gangdeuren = extrude(gangdeuren_vorm, 2130 mm)
+
+  // Buitendeur van de techniekruimte
+  sketch techniekdeur_vorm on yz(38960 mm) {
+    v0 = rect(900 mm, 2180 mm, center: [4755 mm, 1100 mm])
+  }
+  techniekdeur = extrude(techniekdeur_vorm, 50 mm)
+
+  // Dubbele glazen entreedeuren
+  sketch entreedeuren_vorm on xz(-2670 mm) {
+    v0 = rect(995 mm, 2360 mm, center: [26017.5 mm, 1190 mm]) - rect(715 mm, 1870 mm, center: [26017.5 mm, 1275 mm])
+    v1 = rect(995 mm, 2360 mm, center: [27022.5 mm, 1190 mm]) - rect(715 mm, 1870 mm, center: [27022.5 mm, 1275 mm])
+  }
+  entreedeuren = extrude(entreedeuren_vorm, 50 mm)
+
+  // Dubbele glazen deuren van het portaal naar de hal
+  sketch tochtdeuren_vorm on xz(-5080 mm) {
+    v0 = rect(865 mm, 2130 mm, center: [26082.5 mm, 1075 mm]) - rect(585 mm, 1640 mm, center: [26082.5 mm, 1160 mm])
+    v1 = rect(865 mm, 2130 mm, center: [26957.5 mm, 1075 mm]) - rect(585 mm, 1640 mm, center: [26957.5 mm, 1160 mm])
+  }
+  tochtdeuren = extrude(tochtdeuren_vorm, 50 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

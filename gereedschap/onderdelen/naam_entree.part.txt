@@ -1,0 +1,13 @@
+partdown 3
+part "Naam boven de entree" {
+  material "6061-T6"
+  color "#2a2a2c"
+  made by laser
+
+  // Naam van het gebouw boven de entree, zoals op de zuidgevel
+  sketch letters_vorm on xz(-2630 mm) {
+    v0 = text("DE DRIESPRONG", height: 180 mm, font: bold, at: [26520 mm, 2590 mm], align: center)
+  }
+  letters = extrude(letters_vorm, 20 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

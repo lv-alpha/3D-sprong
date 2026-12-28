@@ -1,0 +1,23 @@
+partdown 3
+part "Werkbladen met spoelbakken" {
+  material "Laminated board" (density: 700 kg/m3)
+  color "#77797c"
+  made by saw
+
+  // Grijze werkbladen
+  sketch bladen_vorm on xy(870 mm) {
+    v0 = rect(2380 mm, 610 mm, center: [36130 mm, 21945 mm])
+    v1 = rect(610 mm, 4110 mm, center: [15075 mm, 3335 mm])
+  }
+  bladen = extrude(bladen_vorm, 40 mm)
+
+  // Spoelbakken in keuken en foyer
+  sketch bakken_vorm on xy(910 mm) {
+    v0 = rect(330 mm, 300 mm, center: [36165 mm, 21950 mm], corner: 30 mm)
+    v1 = rect(330 mm, 300 mm, center: [36535 mm, 21950 mm], corner: 30 mm)
+    v2 = rect(350 mm, 330 mm, center: [15075 mm, 2615 mm], corner: 30 mm)
+    v3 = rect(350 mm, 330 mm, center: [15075 mm, 2985 mm], corner: 30 mm)
+  }
+  bakken = cut(bakken_vorm, depth: 30 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

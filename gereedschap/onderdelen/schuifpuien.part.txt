@@ -1,0 +1,20 @@
+partdown 3
+part "Houten schuifpuien kantine" {
+  material "Timber" (density: 550 kg/m3)
+  color "#6a3a24"
+  made by saw
+
+  // Schuifpuien tussen kantine en sportzaal
+  sketch pui_vorm on yz(33480 mm) {
+    v0 = rect(80 mm, 2500 mm, center: [13380 mm, 1250 mm])
+    v1 = rect(90 mm, 2500 mm, center: [14810 mm, 1250 mm])
+    v2 = rect(140 mm, 2500 mm, center: [16500 mm, 1250 mm])
+    v3 = rect(90 mm, 2500 mm, center: [18200 mm, 1250 mm])
+    v4 = rect(140 mm, 2500 mm, center: [19710 mm, 1250 mm])
+    v5 = rect(80 mm, 2500 mm, center: [21460 mm, 1250 mm])
+    v6 = rect(8160 mm, 70 mm, center: [17420 mm, 35 mm])
+    v7 = rect(8160 mm, 80 mm, center: [17420 mm, 2460 mm])
+  }
+  pui = extrude(pui_vorm, 90 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+{
+  "name": "3d-sprong",
+  "private": true,
+  "description": "Een 3D-impressie van de verbouwplannen van De Driesprong in Franeker",
+  "scripts": {
+    "pagina": "gereedschap/bouw.sh pagina",
+    "route": "gereedschap/bouw.sh route",
+    "licht": "gereedschap/bouw.sh licht"
+  },
+  "devDependencies": { "three": "0.160.0", "esbuild": "0.28.2" }
+}

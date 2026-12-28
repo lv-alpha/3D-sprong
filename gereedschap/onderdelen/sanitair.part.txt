@@ -1,0 +1,64 @@
+partdown 3
+part "Sanitair" {
+  material "Ceramic" (density: 2300 kg/m3)
+  color "#fbfbfb"
+  bought
+
+  // Voeten van de toiletten
+  sketch voeten_vorm on xy {
+    v0 = rect(220 mm, 560 mm, center: [21440 mm, 10860 mm], corner: 60 mm)
+    v1 = rect(220 mm, 560 mm, center: [22451 mm, 10860 mm], corner: 60 mm)
+    v2 = rect(220 mm, 560 mm, center: [28197 mm, 3160 mm], corner: 60 mm)
+    v3 = rect(220 mm, 560 mm, center: [29277 mm, 3160 mm], corner: 60 mm)
+    v4 = rect(220 mm, 560 mm, center: [24175 mm, 3160 mm], corner: 60 mm)
+  }
+  voeten = extrude(voeten_vorm, 380 mm)
+
+  // Potten en zittingen
+  sketch potten_vorm on xy(370 mm) {
+    v0 = slot(from: [21440 mm, 10810 mm], to: [21440 mm, 10650 mm], width: 360 mm)
+    v1 = slot(from: [22451 mm, 10810 mm], to: [22451 mm, 10650 mm], width: 360 mm)
+    v2 = slot(from: [28197 mm, 3210 mm], to: [28197 mm, 3370 mm], width: 360 mm)
+    v3 = slot(from: [29277 mm, 3210 mm], to: [29277 mm, 3370 mm], width: 360 mm)
+    v4 = slot(from: [24175 mm, 3210 mm], to: [24175 mm, 3370 mm], width: 360 mm)
+  }
+  potten = extrude(potten_vorm, 60 mm)
+
+  // Reservoirs
+  sketch reservoirs_vorm on xy(360 mm) {
+    v0 = rect(380 mm, 180 mm, center: [21440 mm, 11050 mm], corner: 20 mm)
+    v1 = rect(380 mm, 180 mm, center: [22451 mm, 11050 mm], corner: 20 mm)
+    v2 = rect(380 mm, 180 mm, center: [28197 mm, 2970 mm], corner: 20 mm)
+    v3 = rect(380 mm, 180 mm, center: [29277 mm, 2970 mm], corner: 20 mm)
+    v4 = rect(380 mm, 180 mm, center: [24175 mm, 2970 mm], corner: 20 mm)
+  }
+  reservoirs = extrude(reservoirs_vorm, 440 mm)
+
+  // Wastafels op 850 mm
+  sketch wastafels_vorm on xy(720 mm) {
+    v0 = rect(420 mm, 500 mm, center: [21190 mm, 8700 mm], corner: 40 mm)
+    v1 = rect(414 mm, 500 mm, center: [23293 mm, 4480 mm], corner: 40 mm)
+    v2 = rect(415 mm, 500 mm, center: [27962.5 mm, 5450 mm], corner: 40 mm)
+  }
+  wastafels = extrude(wastafels_vorm, 130 mm)
+
+  // Kommen van de wastafels
+  sketch kommen_vorm on xy(850 mm) {
+    v0 = rect(280 mm, 360 mm, center: [21200 mm, 8700 mm], corner: 60 mm)
+    v1 = rect(274 mm, 360 mm, center: [23303 mm, 4480 mm], corner: 60 mm)
+    v2 = rect(275 mm, 360 mm, center: [27972.5 mm, 5450 mm], corner: 60 mm)
+  }
+  kommen = cut(kommen_vorm, depth: 90 mm)
+
+  // Lage douchevloeren in zes douches
+  sketch douchebakken_vorm on xy {
+    v0 = rect(910 mm, 850 mm, center: [35645 mm, 5405 mm], corner: 20 mm)
+    v1 = rect(910 mm, 850 mm, center: [35645 mm, 4385 mm], corner: 20 mm)
+    v2 = rect(910 mm, 850 mm, center: [35645 mm, 3325 mm], corner: 20 mm)
+    v3 = rect(820 mm, 910 mm, center: [36185 mm, 6515 mm], corner: 20 mm)
+    v4 = rect(820 mm, 910 mm, center: [37155 mm, 6515 mm], corner: 20 mm)
+    v5 = rect(820 mm, 910 mm, center: [38190 mm, 6515 mm], corner: 20 mm)
+  }
+  douchebakken = extrude(douchebakken_vorm, 25 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

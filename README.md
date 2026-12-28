@@ -53,6 +53,12 @@ Dit is een kijkmodel en geen bouwtekening. Neem er geen maten uit over en laat e
 
 De bouwplannen zijn openbaar te vinden op de website van De Driesprong. De auteursrechten op de oorspronkelijke tekeningen blijven bij de makers.
 
-## Techniek
+## Techniek en documentatie
 
-Eén HTML-bestand met [three.js](https://threejs.org) (MIT-licentie) ingebouwd. Het licht is vooraf doorgerekend en zit in het bestand.
+De `index.html` in de hoofdmap is het eindproduct: één bestand met [three.js](https://threejs.org) (MIT-licentie) en het vooraf doorgerekende licht erin. De bron staat in `bron/`, de scripts in `gereedschap/`.
+
+- [Opbouw](docs/opbouw.md): waar staat wat, en wat pas je waar aan
+- [Opnieuw bouwen](docs/opnieuw-bouwen.md): van script naar pagina
+- [Beslissingen](docs/beslissingen.md): waarom het is zoals het is
+- [Plan voor modules](docs/plan-modules.md): de verkenning om de code op te splitsen
+- [Wijzigingen](docs/wijzigingen.md): wat er per datum veranderde

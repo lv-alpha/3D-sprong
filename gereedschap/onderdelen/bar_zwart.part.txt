@@ -1,0 +1,40 @@
+partdown 3
+part "Achterbar en krukken" {
+  material "Laminated board" (density: 700 kg/m3)
+  color "#202225"
+  made by saw
+
+  // Lage achterkast achter de bar
+  sketch achterkast_vorm on xy {
+    v0 = rect(1975 mm, 400 mm, center: [35982.5 mm, 20900 mm])
+  }
+  achterkast = extrude(achterkast_vorm, 900 mm)
+
+  // Voeten van de barkrukken
+  sketch voet_vorm on xy {
+    v0 = circle(d: 380 mm, center: [35467 mm, 19520 mm])
+    v1 = circle(d: 380 mm, center: [36115 mm, 19520 mm])
+    v2 = circle(d: 380 mm, center: [36752 mm, 19520 mm])
+    v3 = circle(d: 380 mm, center: [37389 mm, 19520 mm])
+  }
+  voet = extrude(voet_vorm, 20 mm)
+
+  // Buizen van de barkrukken
+  sketch buis_vorm on xy(10 mm) {
+    v0 = circle(d: 50 mm, center: [35467 mm, 19520 mm])
+    v1 = circle(d: 50 mm, center: [36115 mm, 19520 mm])
+    v2 = circle(d: 50 mm, center: [36752 mm, 19520 mm])
+    v3 = circle(d: 50 mm, center: [37389 mm, 19520 mm])
+  }
+  buis = extrude(buis_vorm, 740 mm)
+
+  // Zittingen van de barkrukken
+  sketch zit_vorm on xy(740 mm) {
+    v0 = circle(d: 360 mm, center: [35467 mm, 19520 mm])
+    v1 = circle(d: 360 mm, center: [36115 mm, 19520 mm])
+    v2 = circle(d: 360 mm, center: [36752 mm, 19520 mm])
+    v3 = circle(d: 360 mm, center: [37389 mm, 19520 mm])
+  }
+  zit = extrude(zit_vorm, 50 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

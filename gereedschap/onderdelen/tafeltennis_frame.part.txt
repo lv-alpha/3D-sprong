@@ -1,0 +1,112 @@
+partdown 3
+part "Onderstellen en netten" {
+  material "1018 steel"
+  color "#6d7681"
+  bought
+
+  // Poten van de onderstellen
+  sketch poten_vorm on xy {
+    v0 = rect(50 mm, 50 mm, center: [28080 mm, 25170 mm])
+    v1 = rect(50 mm, 50 mm, center: [27380 mm, 25170 mm])
+    v2 = rect(50 mm, 50 mm, center: [28080 mm, 26290 mm])
+    v3 = rect(50 mm, 50 mm, center: [27380 mm, 26290 mm])
+    v4 = rect(50 mm, 50 mm, center: [28640 mm, 25170 mm])
+    v5 = rect(50 mm, 50 mm, center: [29340 mm, 25170 mm])
+    v6 = rect(50 mm, 50 mm, center: [28640 mm, 26290 mm])
+    v7 = rect(50 mm, 50 mm, center: [29340 mm, 26290 mm])
+    v8 = rect(50 mm, 50 mm, center: [28080 mm, 20170 mm])
+    v9 = rect(50 mm, 50 mm, center: [27380 mm, 20170 mm])
+    v10 = rect(50 mm, 50 mm, center: [28080 mm, 21290 mm])
+    v11 = rect(50 mm, 50 mm, center: [27380 mm, 21290 mm])
+    v12 = rect(50 mm, 50 mm, center: [28640 mm, 20170 mm])
+    v13 = rect(50 mm, 50 mm, center: [29340 mm, 20170 mm])
+    v14 = rect(50 mm, 50 mm, center: [28640 mm, 21290 mm])
+    v15 = rect(50 mm, 50 mm, center: [29340 mm, 21290 mm])
+    v16 = rect(50 mm, 50 mm, center: [28080 mm, 15170 mm])
+    v17 = rect(50 mm, 50 mm, center: [27380 mm, 15170 mm])
+    v18 = rect(50 mm, 50 mm, center: [28080 mm, 16290 mm])
+    v19 = rect(50 mm, 50 mm, center: [27380 mm, 16290 mm])
+    v20 = rect(50 mm, 50 mm, center: [28640 mm, 15170 mm])
+    v21 = rect(50 mm, 50 mm, center: [29340 mm, 15170 mm])
+    v22 = rect(50 mm, 50 mm, center: [28640 mm, 16290 mm])
+    v23 = rect(50 mm, 50 mm, center: [29340 mm, 16290 mm])
+    v24 = rect(50 mm, 50 mm, center: [28080 mm, 10170 mm])
+    v25 = rect(50 mm, 50 mm, center: [27380 mm, 10170 mm])
+    v26 = rect(50 mm, 50 mm, center: [28080 mm, 11290 mm])
+    v27 = rect(50 mm, 50 mm, center: [27380 mm, 11290 mm])
+    v28 = rect(50 mm, 50 mm, center: [28640 mm, 10170 mm])
+    v29 = rect(50 mm, 50 mm, center: [29340 mm, 10170 mm])
+    v30 = rect(50 mm, 50 mm, center: [28640 mm, 11290 mm])
+    v31 = rect(50 mm, 50 mm, center: [29340 mm, 11290 mm])
+    v32 = rect(50 mm, 50 mm, center: [29180 mm, 17950 mm])
+    v33 = rect(50 mm, 50 mm, center: [29180 mm, 17250 mm])
+    v34 = rect(50 mm, 50 mm, center: [28060 mm, 17950 mm])
+    v35 = rect(50 mm, 50 mm, center: [28060 mm, 17250 mm])
+    v36 = rect(50 mm, 50 mm, center: [29180 mm, 18510 mm])
+    v37 = rect(50 mm, 50 mm, center: [29180 mm, 19210 mm])
+    v38 = rect(50 mm, 50 mm, center: [28060 mm, 18510 mm])
+    v39 = rect(50 mm, 50 mm, center: [28060 mm, 19210 mm])
+  }
+  poten = extrude(poten_vorm, 700 mm)
+
+  // Regels onder het blad
+  sketch regels_vorm on xy(690 mm) {
+    v0 = rect(800 mm, 50 mm, center: [27730 mm, 25170 mm])
+    v1 = rect(800 mm, 50 mm, center: [27730 mm, 26290 mm])
+    v2 = rect(800 mm, 50 mm, center: [28990 mm, 25170 mm])
+    v3 = rect(800 mm, 50 mm, center: [28990 mm, 26290 mm])
+    v4 = rect(50 mm, 1120 mm, center: [27380 mm, 25730 mm])
+    v5 = rect(50 mm, 1120 mm, center: [29340 mm, 25730 mm])
+    v6 = rect(800 mm, 50 mm, center: [27730 mm, 20170 mm])
+    v7 = rect(800 mm, 50 mm, center: [27730 mm, 21290 mm])
+    v8 = rect(800 mm, 50 mm, center: [28990 mm, 20170 mm])
+    v9 = rect(800 mm, 50 mm, center: [28990 mm, 21290 mm])
+    v10 = rect(50 mm, 1120 mm, center: [27380 mm, 20730 mm])
+    v11 = rect(50 mm, 1120 mm, center: [29340 mm, 20730 mm])
+    v12 = rect(800 mm, 50 mm, center: [27730 mm, 15170 mm])
+    v13 = rect(800 mm, 50 mm, center: [27730 mm, 16290 mm])
+    v14 = rect(800 mm, 50 mm, center: [28990 mm, 15170 mm])
+    v15 = rect(800 mm, 50 mm, center: [28990 mm, 16290 mm])
+    v16 = rect(50 mm, 1120 mm, center: [27380 mm, 15730 mm])
+    v17 = rect(50 mm, 1120 mm, center: [29340 mm, 15730 mm])
+    v18 = rect(800 mm, 50 mm, center: [27730 mm, 10170 mm])
+    v19 = rect(800 mm, 50 mm, center: [27730 mm, 11290 mm])
+    v20 = rect(800 mm, 50 mm, center: [28990 mm, 10170 mm])
+    v21 = rect(800 mm, 50 mm, center: [28990 mm, 11290 mm])
+    v22 = rect(50 mm, 1120 mm, center: [27380 mm, 10730 mm])
+    v23 = rect(50 mm, 1120 mm, center: [29340 mm, 10730 mm])
+    v24 = rect(50 mm, 800 mm, center: [29180 mm, 17600 mm])
+    v25 = rect(50 mm, 800 mm, center: [28060 mm, 17600 mm])
+    v26 = rect(50 mm, 800 mm, center: [29180 mm, 18860 mm])
+    v27 = rect(50 mm, 800 mm, center: [28060 mm, 18860 mm])
+    v28 = rect(1120 mm, 50 mm, center: [28620 mm, 17250 mm])
+    v29 = rect(1120 mm, 50 mm, center: [28620 mm, 19210 mm])
+  }
+  regels = extrude(regels_vorm, 45 mm)
+
+  // Netklemmen, het net steekt 152 mm uit
+  sketch netpalen_vorm on xy(735 mm) {
+    v0 = rect(30 mm, 152.5 mm, center: [28360 mm, 24891.2 mm])
+    v1 = rect(30 mm, 152.5 mm, center: [28360 mm, 26568.8 mm])
+    v2 = rect(30 mm, 152.5 mm, center: [28360 mm, 19891.2 mm])
+    v3 = rect(30 mm, 152.5 mm, center: [28360 mm, 21568.8 mm])
+    v4 = rect(30 mm, 152.5 mm, center: [28360 mm, 14891.2 mm])
+    v5 = rect(30 mm, 152.5 mm, center: [28360 mm, 16568.8 mm])
+    v6 = rect(30 mm, 152.5 mm, center: [28360 mm, 9891.2 mm])
+    v7 = rect(30 mm, 152.5 mm, center: [28360 mm, 11568.8 mm])
+    v8 = rect(152.5 mm, 30 mm, center: [29458.8 mm, 18230 mm])
+    v9 = rect(152.5 mm, 30 mm, center: [27781.2 mm, 18230 mm])
+  }
+  netpalen = extrude(netpalen_vorm, 177 mm)
+
+  // Netten
+  sketch netten_vorm on xy(763 mm) {
+    v0 = rect(12 mm, 1540 mm, center: [28360 mm, 25730 mm])
+    v1 = rect(12 mm, 1540 mm, center: [28360 mm, 20730 mm])
+    v2 = rect(12 mm, 1540 mm, center: [28360 mm, 15730 mm])
+    v3 = rect(12 mm, 1540 mm, center: [28360 mm, 10730 mm])
+    v4 = rect(1540 mm, 12 mm, center: [28620 mm, 18230 mm])
+  }
+  netten = extrude(netten_vorm, 149 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

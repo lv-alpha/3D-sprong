@@ -1,0 +1,167 @@
+partdown 3
+part "Binnenwanden en binnenbladen" {
+  material "Lime-sand stone" (density: 1750 kg/m3)
+  color "#efefec"
+  made by "bricklaying"
+
+  // Binnenblad van de sportzaal
+  sketch sportzaal_vorm on xy {
+    v0 = rect(270 mm, 20540 mm, center: [23225 mm, 18280 mm])
+    v1 = rect(270 mm, 20540 mm, center: [33495 mm, 18280 mm])
+    v2 = rect(10540 mm, 270 mm, center: [28360 mm, 8145 mm])
+    v3 = rect(10540 mm, 270 mm, center: [28360 mm, 28415 mm])
+  }
+  sportzaal = extrude(sportzaal_vorm, 5150 mm)
+
+  // Binnenblad en voorzetwand van de muziekzaal
+  sketch muziekzaal_vorm on xy {
+    v0 = rect(14540 mm, 270 mm, center: [7380 mm, 14585 mm])
+    v1 = rect(270 mm, 9300 mm, center: [245 mm, 10070 mm])
+    v2 = rect(270 mm, 12630 mm, center: [14515 mm, 8405 mm])
+    v3 = rect(80 mm, 1990 mm, center: [14420 mm, 1105 mm])
+    v4 = rect(13640 mm, 20 mm, center: [7380 mm, 14240 mm])
+    v5 = rect(20 mm, 8830 mm, center: [570 mm, 9835 mm])
+    v6 = rect(20 mm, 1000 mm, center: [14190 mm, 13750 mm])
+    v7 = polygon([[300 mm, 5420 mm], [300 mm, 3544.3 mm], [3544.3 mm, 300 mm], [3990 mm, 300 mm], [3990 mm, 320 mm], [3552.5 mm, 320 mm], [320 mm, 3552.5 mm], [320 mm, 5420 mm]])
+  }
+  muziekzaal = extrude(muziekzaal_vorm, 4200 mm)
+
+  // Wanden van de lage bouw, opgemeten uit de plattegrond
+  sketch lage_bouw_vorm on xy {
+    v0 = rect(8220 mm, 110 mm, center: [18870 mm, 14305 mm])
+    v1 = rect(8220 mm, 110 mm, center: [18870 mm, 11195 mm])
+    v2 = rect(8220 mm, 200 mm, center: [18870 mm, 8150 mm])
+    v3 = rect(220 mm, 1260 mm, center: [18870 mm, 8880 mm])
+    v4 = rect(1810 mm, 100 mm, center: [19885 mm, 9460 mm])
+    v5 = rect(200 mm, 2890 mm, center: [20880 mm, 9695 mm])
+    v6 = rect(2000 mm, 100 mm, center: [21980 mm, 9845 mm])
+    v7 = rect(100 mm, 1245 mm, center: [21980 mm, 10517.5 mm])
+    v8 = rect(100 mm, 2500 mm, center: [20880 mm, 6800 mm])
+    v9 = rect(8326 mm, 110 mm, center: [18923 mm, 5495 mm])
+    v10 = rect(100 mm, 4720 mm, center: [23036 mm, 3190 mm])
+    v11 = rect(2516 mm, 100 mm, center: [23628 mm, 780 mm])
+    v12 = rect(100 mm, 1700 mm, center: [24836 mm, 1680 mm])
+    v13 = rect(2010 mm, 40 mm, center: [24091 mm, 2550 mm])
+    v14 = rect(2050 mm, 190 mm, center: [24111 mm, 2665 mm])
+    v15 = rect(15584 mm, 120 mm, center: [30878 mm, 2820 mm])
+    v16 = rect(4569 mm, 110 mm, center: [25370.5 mm, 5055 mm])
+    v17 = rect(100 mm, 2120 mm, center: [24836 mm, 3940 mm])
+    v18 = rect(100 mm, 2120 mm, center: [25380 mm, 3940 mm])
+    v19 = rect(100 mm, 3170 mm, center: [27705 mm, 4465 mm])
+    v20 = rect(10915 mm, 100 mm, center: [33212.5 mm, 6000 mm])
+    v21 = rect(100 mm, 3070 mm, center: [29805 mm, 4415 mm])
+    v22 = rect(2000 mm, 100 mm, center: [28755 mm, 4310 mm])
+    v23 = rect(100 mm, 1380 mm, center: [28750 mm, 3570 mm])
+    v24 = rect(100 mm, 3070 mm, center: [34260 mm, 4415 mm])
+    v25 = rect(1800 mm, 100 mm, center: [35210 mm, 4896 mm])
+    v26 = rect(1800 mm, 100 mm, center: [35210 mm, 3884 mm])
+    v27 = rect(100 mm, 3070 mm, center: [36160 mm, 4415 mm])
+    v28 = rect(100 mm, 7265 mm, center: [35720 mm, 9682.5 mm])
+    v29 = rect(2900 mm, 100 mm, center: [37220 mm, 8000 mm])
+    v30 = rect(100 mm, 1900 mm, center: [36650 mm, 7000 mm])
+    v31 = rect(100 mm, 1900 mm, center: [37660 mm, 7000 mm])
+    v32 = rect(4930 mm, 100 mm, center: [36205 mm, 13265 mm])
+    v33 = rect(3924 mm, 100 mm, center: [35702 mm, 21590 mm])
+    v34 = rect(4930 mm, 100 mm, center: [36205 mm, 24190 mm])
+    v35 = rect(100 mm, 3750 mm, center: [36640 mm, 26115 mm])
+    v36 = rect(100 mm, 1850 mm, center: [30336 mm, 6975 mm])
+    v37 = rect(270 mm, 7530 mm, center: [38805 mm, 6295 mm])
+    v38 = rect(120 mm, 18050 mm, center: [38730 mm, 19085 mm])
+    v39 = rect(5050 mm, 120 mm, center: [36265 mm, 28050 mm])
+  }
+  lage_bouw = extrude(lage_bouw_vorm, 3250 mm)
+
+  // Deuren en ramen van 0 tot 2150 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_1_vorm on xy(2150 mm) {
+    v0 = rect(850 mm, 220 mm, center: [19835 mm, 8150 mm])
+    v1 = rect(880 mm, 220 mm, center: [22290 mm, 8150 mm])
+    v2 = rect(700 mm, 120 mm, center: [21430 mm, 9845 mm])
+    v3 = rect(700 mm, 120 mm, center: [22500 mm, 9845 mm])
+    v4 = rect(120 mm, 1650 mm, center: [20880 mm, 6925 mm])
+    v5 = rect(880 mm, 130 mm, center: [21960 mm, 5495 mm])
+    v6 = rect(120 mm, 825 mm, center: [23036 mm, 1622.5 mm])
+    v7 = rect(880 mm, 130 mm, center: [24260 mm, 5055 mm])
+    v8 = rect(1760 mm, 130 mm, center: [26520 mm, 5055 mm])
+    v9 = rect(120 mm, 1600 mm, center: [25380 mm, 4040 mm])
+    v10 = rect(120 mm, 1600 mm, center: [30336 mm, 6900 mm])
+    v11 = rect(855 mm, 120 mm, center: [29162.5 mm, 6000 mm])
+    v12 = rect(853 mm, 120 mm, center: [31083.5 mm, 6000 mm])
+    v13 = rect(700 mm, 120 mm, center: [28250 mm, 4310 mm])
+    v14 = rect(750 mm, 120 mm, center: [29275 mm, 4310 mm])
+    v15 = rect(120 mm, 700 mm, center: [34260 mm, 5400 mm])
+    v16 = rect(120 mm, 700 mm, center: [34260 mm, 4390 mm])
+    v17 = rect(120 mm, 700 mm, center: [34260 mm, 3350 mm])
+    v18 = rect(120 mm, 860 mm, center: [35720 mm, 10240 mm])
+    v19 = rect(680 mm, 120 mm, center: [36210 mm, 8000 mm])
+    v20 = rect(720 mm, 120 mm, center: [37140 mm, 8000 mm])
+    v21 = rect(700 mm, 120 mm, center: [38150 mm, 8000 mm])
+    v22 = rect(1610 mm, 120 mm, center: [34705 mm, 13265 mm])
+    v23 = rect(846 mm, 120 mm, center: [37647 mm, 24190 mm])
+  }
+  opening_1 = cut(opening_1_vorm, depth: 2150 mm)
+
+  // Deuren en ramen van 0 tot 2200 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_2_vorm on xy(2200 mm) {
+    v0 = rect(400 mm, 1650 mm, center: [14570 mm, 12375 mm])
+    v1 = rect(400 mm, 1650 mm, center: [14570 mm, 9571 mm])
+    v2 = rect(400 mm, 1706 mm, center: [14570 mm, 6683 mm])
+    v3 = rect(900 mm, 400 mm, center: [31830 mm, 28470 mm])
+    v4 = rect(1000 mm, 400 mm, center: [25460 mm, 8090 mm])
+    v5 = rect(1000 mm, 400 mm, center: [28960 mm, 8090 mm])
+    v6 = rect(900 mm, 400 mm, center: [27210 mm, 8090 mm])
+    v7 = rect(900 mm, 400 mm, center: [31010 mm, 8090 mm])
+    v8 = rect(400 mm, 1650 mm, center: [33550 mm, 25411 mm])
+    v9 = rect(400 mm, 1055 mm, center: [38860 mm, 20922.5 mm])
+    v10 = rect(400 mm, 920 mm, center: [38860 mm, 4755 mm])
+  }
+  opening_2 = cut(opening_2_vorm, depth: 2200 mm)
+
+  // Deuren en ramen van 0 tot 2500 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_3_vorm on xy(2500 mm) {
+    v0 = rect(400 mm, 8160 mm, center: [33550 mm, 17420 mm])
+    v1 = rect(400 mm, 3179 mm, center: [33550 mm, 11600.5 mm])
+  }
+  opening_3 = cut(opening_3_vorm, depth: 2500 mm)
+
+  // Deuren en ramen van 0 tot 2900 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_4_vorm on xy(2900 mm) {
+    v0 = rect(4970 mm, 130 mm, center: [18345 mm, 5495 mm])
+  }
+  opening_4 = cut(opening_4_vorm, depth: 2900 mm)
+
+  // Deuren en ramen van 0 tot 2950 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_5_vorm on xy(2950 mm) {
+    v0 = rect(2160 mm, 370 mm, center: [26520 mm, 2705 mm])
+  }
+  opening_5 = cut(opening_5_vorm, depth: 2950 mm)
+
+  // Deuren en ramen van 0 tot 3115 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_6_vorm on xy(3115 mm) {
+    v0 = rect(400 mm, 6340 mm, center: [38860 mm, 16510 mm])
+  }
+  opening_6 = cut(opening_6_vorm, depth: 3115 mm)
+
+  // Deuren en ramen van 1000 tot 2200 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_7_vorm on xy(2200 mm) {
+    v0 = rect(400 mm, 1484 mm, center: [14570 mm, 4208 mm])
+  }
+  opening_7 = cut(opening_7_vorm, depth: 1200 mm)
+
+  // Deuren en ramen van 2450 tot 3250 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_8_vorm on xy(3250 mm) {
+    v0 = rect(10970 mm, 370 mm, center: [33185 mm, 2705 mm])
+  }
+  opening_8 = cut(opening_8_vorm, depth: 800 mm)
+
+  // Deuren en ramen van 3950 tot 5065 mm hoogte, volgens de plattegrond en gevels
+  sketch opening_9_vorm on xy(5065 mm) {
+    v0 = rect(400 mm, 16210 mm, center: [33550 mm, 18215 mm])
+    v1 = rect(400 mm, 1012 mm, center: [23170 mm, 24740 mm])
+    v2 = rect(400 mm, 1012 mm, center: [23170 mm, 21462 mm])
+    v3 = rect(400 mm, 990 mm, center: [23170 mm, 18151 mm])
+    v4 = rect(400 mm, 1023 mm, center: [23170 mm, 14867.5 mm])
+    v5 = rect(400 mm, 990 mm, center: [23170 mm, 11605 mm])
+  }
+  opening_9 = cut(opening_9_vorm, depth: 1115 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

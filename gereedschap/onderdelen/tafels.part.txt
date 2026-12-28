@@ -1,0 +1,19 @@
+partdown 3
+part "Tafelbladen" {
+  material "Timber" (density: 550 kg/m3)
+  color "#d3a35c"
+  bought
+
+  // Kantinetafels en foyertafels van 1590 bij 800 mm
+  sketch bladen_vorm on xy(715 mm) {
+    v0 = rect(1590 mm, 800 mm, center: [34775 mm, 18010 mm])
+    v1 = rect(1590 mm, 800 mm, center: [34775 mm, 16370 mm])
+    v2 = rect(1590 mm, 800 mm, center: [37840 mm, 17810 mm])
+    v3 = rect(1590 mm, 800 mm, center: [37840 mm, 16170 mm])
+    v4 = rect(1590 mm, 800 mm, center: [37840 mm, 14520 mm])
+    v5 = rect(800 mm, 1590 mm, center: [18990 mm, 1700 mm])
+    v6 = rect(800 mm, 1590 mm, center: [20640 mm, 1700 mm])
+  }
+  bladen = extrude(bladen_vorm, 35 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

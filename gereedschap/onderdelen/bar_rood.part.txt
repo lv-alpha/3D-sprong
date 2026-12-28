@@ -1,0 +1,21 @@
+partdown 3
+part "Rode bar" {
+  material "Laminated board" (density: 700 kg/m3)
+  color "#d3141a"
+  made by saw
+
+  // Bar in L-vorm met voorpaneel
+  sketch blad_vorm on xy(1050 mm) {
+    v0 = rect(2595 mm, 385 mm, center: [36292.5 mm, 20026.5 mm])
+    v1 = rect(420 mm, 594 mm, center: [37380 mm, 20516 mm])
+  }
+  blad = extrude(blad_vorm, 60 mm)
+
+  // Voorpaneel aan de zaalzijde
+  sketch front_vorm on xy {
+    v0 = rect(2550 mm, 50 mm, center: [36270 mm, 19905 mm])
+    v1 = rect(50 mm, 883 mm, center: [37520 mm, 20371.5 mm])
+  }
+  front = extrude(front_vorm, 1055 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

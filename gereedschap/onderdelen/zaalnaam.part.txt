@@ -1,0 +1,13 @@
+partdown 3
+part "Zaalnaam op de sportvloer" {
+  material "Paint" (density: 1200 kg/m3)
+  color "#fff6e4"
+  made by coat
+
+  // Naam van de sportzaal, tussen de velden
+  sketch naam_vorm on xy {
+    v0 = text("sportzaal", height: 600 mm, font: bold, at: [28360 mm, 13900 mm], align: center)
+  }
+  naam = extrude(naam_vorm, 5 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

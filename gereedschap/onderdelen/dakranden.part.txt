@@ -1,0 +1,33 @@
+partdown 3
+part "Witte boeidelen" {
+  material "Laminated board" (density: 700 kg/m3)
+  color "#f4f4f1"
+  made by saw
+
+  // Boeideel rond het dak van de muziekzaal
+  sketch muziekzaal_vorm on xy(4200 mm) {
+    v0 = offset(polygon([[0, 14830 mm], [0, 3420 mm], [3420 mm, 0], [14760 mm, 0], [14760 mm, 14830 mm]]), 60 mm) - offset(polygon([[0, 14830 mm], [0, 3420 mm], [3420 mm, 0], [14760 mm, 0], [14760 mm, 14830 mm]]), -60 mm)
+  }
+  muziekzaal = extrude(muziekzaal_vorm, 800 mm)
+
+  // Boeideel rond het dak van de sportzaal
+  sketch sportzaal_vorm on xy(5150 mm) {
+    v0 = offset(rect(10760 mm, 20760 mm, center: [28360 mm, 18280 mm]), 60 mm) - offset(rect(10760 mm, 20760 mm, center: [28360 mm, 18280 mm]), -60 mm)
+  }
+  sportzaal = extrude(sportzaal_vorm, 800 mm)
+
+  // Boeideel langs de voorgevel, schuin terug naast de entree
+  sketch luifel_vorm on xy(3250 mm) {
+    v0 = polygon([[14760 mm, 130 mm], [28500 mm, 130 mm], [30500 mm, 2150 mm], [38670 mm, 2150 mm], [38670 mm, 2270 mm], [30450 mm, 2270 mm], [28450 mm, 250 mm], [14760 mm, 250 mm]])
+  }
+  luifel = extrude(luifel_vorm, 700 mm)
+
+  // Boeidelen van het lage dak aan de noord- en oostzijde
+  sketch lage_randen_vorm on xy(3250 mm) {
+    v0 = rect(8220 mm, 180 mm, center: [18870 mm, 14440 mm])
+    v1 = rect(5390 mm, 120 mm, center: [36435 mm, 28360 mm])
+    v2 = rect(120 mm, 18360 mm, center: [39070 mm, 19240 mm])
+  }
+  lage_randen = extrude(lage_randen_vorm, 700 mm)
+  frame basis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
