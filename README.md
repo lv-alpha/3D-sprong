@@ -19,14 +19,18 @@ Op een website zetten kan ook: upload `index.html` naar een map op je server. Ee
 | Lopen | Pijltjes of W A S D | Knop linksonder |
 | Kijken | Muis | Vegen over het beeld |
 | Sneller lopen | Shift | |
-| Schakelaars | Toetsen 1 tot en met 4 | Tikken, rechtsboven |
+| Kaart, opties of ruimtes tonen | Toetsen K, O en R | Knopjes rechtsboven |
+| Schakelaars | Toetsen 1 tot en met 4 | Onder **Opties** |
 | Muis losmaken | Esc | |
 
 - Deuren en schuifpuien gaan vanzelf open.
-- Klik op de plattegrond of kies **Ga naar ruimte** om direct ergens heen te gaan.
-- **Demowandeling** loopt in ruim 6 minuten langs alle ruimtes, met uitleg. De route begint en eindigt bij de hoofdingang.
+- Rechtsboven staan vier knopjes: **Kaart**, **Opties**, **Ruimtes** en **Demo**. Daarmee klap je alles in en uit, zodat je op een klein scherm meer van het gebouw ziet.
+- Klik op de plattegrond of kies een plek onder **Ruimtes** om direct ergens heen te gaan.
+- De **demowandeling** loopt in ruim 6 minuten langs alle ruimtes, met uitleg. De route begint en eindigt bij de hoofdingang.
 
 ## Schakelaars
+
+Je vindt ze onder **Opties**.
 
 1. **Inrichting:** losse tafels, stoelen, tafeltennistafels, banken, stellingen en planten
 2. **Mensen:** bezoekers en drie partijen tafeltennis
