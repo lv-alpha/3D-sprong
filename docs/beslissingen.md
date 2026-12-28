@@ -31,3 +31,5 @@ Waarom de wandeling is zoals hij is. Nieuwe beslissingen komen onderaan.
 **12. De code opsplitsen in modules: verkend, nog niet besloten.** Zie [plan-modules.md](plan-modules.md).
 
 **13. Een verborgen spelletje.** Er zit een kleine verrassing in de app, los van de bouwplannen. Bezoekers die hem niet vinden merken er niets van, en de demowandeling slaat hem over. De code staat in `bron/index.html` onder het kopje Easter egg. De voortgang staat alleen in de browser van de bezoeker.
+
+**14. Buitendeuren van de muziekzaal.** Op de tekening zitten rechts in de glaspui dubbele deuren (transport en vluchtweg). Ze stonden als vaste panelen in het model en zijn nu vleugels die naar buiten draaien. Dat gebeurt bij het laden, in `muziekdeuren` in `bron/index.html`, zodat het licht niet opnieuw berekend hoefde te worden. De meterkast blijft bewust dicht.
